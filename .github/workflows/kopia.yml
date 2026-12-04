@@ -1,0 +1,48 @@
+# Gradulo — kopia zapasowa i czuwanie. Codziennie w nocy:
+#  1) stuka do serwera (Supabase usypia darmowe projekty po tygodniu bez ruchu),
+#  2) włącza z powrotem oba automaty (GitHub wyłącza zaplanowane workflow po 60 dniach bez zmian w repozytorium),
+#  3) robi kopię bazy, szyfruje ją hasłem BACKUP_PASSWORD i zostawia na 30 dni w Actions → ten przebieg → Artifacts.
+# Sekrety (Settings → Secrets and variables → Actions): DB_PASSWORD — hasło bazy Supabase; BACKUP_PASSWORD — Twoje hasło do kopii.
+# Bez sekretów punkty 1 i 2 działają dalej, a kopia jest pomijana z ostrzeżeniem.
+# Kopia jest zaszyfrowana, bo pliki z Actions w publicznym repozytorium może pobrać każdy zalogowany na GitHubie.
+# Jak przywrócić: README → „Kopia zapasowa”.
+name: Gradulo — kopia i czuwanie
+on:
+  schedule: [{ cron: '17 2 * * *' }]
+  workflow_dispatch:
+permissions: { actions: write, contents: read }
+concurrency: { group: kopia, cancel-in-progress: false }
+jobs:
+  kopia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SB_URL: https://oiwleiuveljvvvypezzc.supabase.co
+      SB_KEY: sb_publishable_0k3SEPQsMJXeDuDe7hCQcQ__LaQJN1K   # klucz publiczny — ten sam, który jest w aplikacji
+      DB_HOST: aws-1-eu-west-1.pooler.supabase.com              # „Session pooler” (GitHub nie ma IPv6, a połączenie bezpośrednie go wymaga)
+      DB_USER: postgres.oiwleiuveljvvvypezzc
+    steps:
+      - name: Serwer nie zasypia
+        run: curl -fsS -o /dev/null "$SB_URL/rest/v1/app_versions?select=version&limit=1" -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY"
+      - name: Automaty GitHuba się nie wyłączają
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: for w in strona.yml kopia.yml; do gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$w/enable" && echo "$w: włączony"; done
+      - name: Kopia bazy (zaszyfrowana)
+        id: kopia
+        env: { DB_PASSWORD: '${{ secrets.DB_PASSWORD }}', BACKUP_PASSWORD: '${{ secrets.BACKUP_PASSWORD }}' }
+        run: |
+          if [ -z "$DB_PASSWORD" ] || [ -z "$BACKUP_PASSWORD" ]; then echo "::warning::Brak sekretów DB_PASSWORD / BACKUP_PASSWORD — kopia pominięta (serwer i automaty zadbane)."; exit 0; fi
+          set -euo pipefail
+          day=$(date -u +%F); mkdir -p kopia out
+          # dane i budowa aplikacji (schemat public) + konta (auth.users, auth.identities), żeby po przywróceniu każdy miał swoje dane
+          docker run --rm -e PGPASSWORD="$DB_PASSWORD" -e PGSSLMODE=require -v "$PWD/kopia:/k" postgres:17 sh -ec "
+            pg_dump -h $DB_HOST -p 5432 -U $DB_USER -d postgres --schema=public --no-owner --no-privileges -Fc -f /k/public.dump
+            pg_dump -h $DB_HOST -p 5432 -U $DB_USER -d postgres --data-only --table=auth.users --table=auth.identities -f /k/auth.sql"
+          ls -la kopia; test -s kopia/public.dump; test -s kopia/auth.sql
+          echo "Gradulo — kopia z $day (UTC). Przywracanie: README repozytorium graduloapp/gradulo, sekcja „Kopia zapasowa”." > kopia/CZYTAJ.txt
+          tar czf - -C kopia . | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BACKUP_PASSWORD -out "out/gradulo-kopia-$day.tar.gz.enc"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSWORD -in "out/gradulo-kopia-$day.tar.gz.enc" | tar tzf - > /dev/null   # sprawdzenie, że da się odszyfrować
+          rm -rf kopia; ls -la out; echo "name=gradulo-kopia-$day" >> "$GITHUB_OUTPUT"
+      - if: steps.kopia.outputs.name != ''
+        uses: actions/upload-artifact@v4
+        with: { name: '${{ steps.kopia.outputs.name }}', path: out/, retention-days: 30, if-no-files-found: error }

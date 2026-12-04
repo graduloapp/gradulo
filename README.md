@@ -30,5 +30,18 @@ GitHub wyłącza zaplanowane workflow po 60 dniach bez zmian w repozytorium — 
    **wygasa 2027-12-04** — wtedy wygeneruj nowy (Settings → Developer settings → Fine-grained tokens → Regenerate) i podmień w Vault.
    Gdy klucz nie działa, strona i tak złapie wersję w ciągu ~10 minut (sprawdzanie co 10 minut zostaje jako zapas).
 
+## Kopia zapasowa i czuwanie (workflow „Gradulo — kopia i czuwanie”, codziennie ok. 3:17 w nocy)
+- Stuka do Supabase (darmowy projekt usypia po tygodniu bez ruchu) i włącza z powrotem oba automaty (GitHub wyłącza je po 60 dniach bez zmian).
+- Robi kopię bazy: schemat `public` (konta, profile, oceny i plany w `shards`, plany grup, opinie, wersje) oraz konta logowania
+  (`auth.users`, `auth.identities`). Szyfruje ją hasłem i trzyma 30 dni: Actions → przebieg z danego dnia → Artifacts.
+- Sekrety (Settings → Secrets and variables → Actions): `DB_PASSWORD` — hasło bazy (Supabase → Database → Settings → Reset database
+  password; nic poza kopią go nie używa), `BACKUP_PASSWORD` — hasło do kopii. **Bez `BACKUP_PASSWORD` kopii nie da się otworzyć — trzymaj je w menedżerze haseł.**
+- Przywracanie (np. do nowego projektu Supabase albo lokalnego Postgresa 17):
+  ```
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in gradulo-kopia-RRRR-MM-DD.tar.gz.enc | tar xzf -     # zapyta o BACKUP_PASSWORD
+  psql "<adres bazy>" -f auth.sql                                  # najpierw konta
+  pg_restore -d "<adres bazy>" --no-owner --no-privileges public.dump   # potem dane; „schema public already exists” można zignorować
+  ```
+
 Strona pokazuje zawsze wersję opublikowaną w panelu admina — nazwa „Gradulo” pojawi się na niej razem z wersją 2.11.0.
 
