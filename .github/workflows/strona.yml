@@ -24,7 +24,7 @@ jobs:
       - if: steps.sync.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site && git commit -m "Gradulo ${{ steps.sync.outputs.version }}" && git push
+          git add site && git commit -m "Gradulo ${{ steps.sync.outputs.version }}" && git pull --rebase -q && git push   # someone may have pushed meanwhile
       - if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v3
         with: { path: site }
