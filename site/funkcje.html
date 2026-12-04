@@ -75,6 +75,16 @@
   @media (max-width:520px){.nav .links{display:none}.logo{margin-right:auto}.wk{height:220px}.code{font-size:34px}.arrow{margin:0 8px}.pdf{width:120px;height:160px}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   html{scroll-behavior:smooth}
+  /* interactivity: each section's sticker lands crooked and straightens, the picture comes in tilted and settles; on a mouse it leans toward the pointer */
+  .js .feat .tag,.js .feat .vis>*{transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .6s ease-out}
+  .js .feat:not(.in) .tag{opacity:0;transform:translateY(-10px) rotate(-8deg) scale(1.12)}
+  .js .feat:not(.in) .vis>*{opacity:0;transform:translateY(26px) rotate(4deg)}
+  .js .feat.in .tag{animation:stick 1.1s cubic-bezier(.3,.7,.2,1) both}
+  @keyframes stick{0%{transform:translateY(-10px) rotate(-8deg) scale(1.12);opacity:0}30%{transform:rotate(-8deg);opacity:1}60%{transform:rotate(-8deg)}82%{transform:rotate(1.5deg)}100%{transform:none}}
+  .vis{perspective:1200px}
+  .vis .tilt{transform:rotateX(calc(var(--ny,0) * -6deg)) rotateY(calc(var(--nx,0) * 8deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .js .feat:not(.in) .vis .tilt{transform:translateY(26px) rotate(4deg)}
+  @media (prefers-reduced-motion:reduce){.js .feat .tag,.js .feat .vis>*,.vis .tilt{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
 </style>
 </head>
 <body>
@@ -99,11 +109,11 @@
     <h2 id="f1">Średnia liczy się sama</h2>
     <p>Wpisujesz oceny, a Gradulo od razu liczy średnią ważoną punktami ECTS — za semestr, za rok i za całe studia.</p>
     <ul><li>Prognoza średniej, zanim wszystkie oceny będą wystawione</li><li>Cel, np. 4,80, i plan, jakie oceny są do niego potrzebne</li><li>„Co jeśli…” — sprawdzasz, jak jedna ocena zmieni średnią</li></ul></div>
-  <div class="vis" style="background:#F5EC7A" aria-hidden="true"><div class="card">
+  <div class="vis" style="background:#F5EC7A" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="card">
     <div class="between"><b style="font-size:13px;letter-spacing:.06em">TWÓJ CEL</b><span class="small">średnia · rok 2</span></div>
     <div class="row" style="align-items:baseline;margin:10px 0 14px"><span class="big" style="font-size:72px">4,42</span><span style="font-size:22px;color:#55525c">→ cel 4,80</span></div>
     <div class="bar"><i style="width:71%;background:#FF6A2B"></i></div>
-    <p style="margin:14px 0 0;font-size:14px">Brakuje Ci <b>0,38</b>. Z pozostałych 28 ECTS potrzebujesz średnio <b>4,78</b>.</p></div></div>
+    <p style="margin:14px 0 0;font-size:14px">Brakuje Ci <b>0,38</b>. Z pozostałych 28 ECTS potrzebujesz średnio <b>4,78</b>.</p></div></div></div>
 </section>
 
 <section class="feat" id="progi" aria-labelledby="f2">
@@ -111,12 +121,12 @@
     <h2 id="f2">Wiesz, ile brakuje do zaliczenia</h2>
     <p>Każdy przedmiot ma swoje części — kolokwia, wejściówki, egzamin — i swoje progi. Gradulo pokazuje, która część jest blisko progu i jaką ocenę trzeba dostać dalej.</p>
     <ul><li>Wagi i progi części przedmiotu, jak w regulaminie</li><li>Limit nieobecności — widzisz, ile jeszcze możesz opuścić</li><li>Najbliższe zaliczenie przy każdym przedmiocie</li></ul></div>
-  <div class="vis" style="background:#F7C2D8" aria-hidden="true"><div class="card">
+  <div class="vis" style="background:#F7C2D8" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="card">
     <div class="between"><span class="st" style="background:#7A9DFF;color:#0B1E4D;font-size:20px">Biochemia</span><span class="big" style="font-size:28px">4,0</span></div>
     <div class="small" style="margin:10px 0 14px">10 ECTS · 1 nieobecność z 2</div>
     <div class="between" style="font-size:14px"><span>Kolokwium 2</span><b style="color:#b3261e">min. 3,5</b></div>
     <div class="bar" style="margin:8px 0 14px"><i style="width:58%;background:#111214"></i></div>
-    <div class="between" style="font-size:14px"><span>Egzamin</span><span class="small">8 gru</span></div></div></div>
+    <div class="between" style="font-size:14px"><span>Egzamin</span><span class="small">8 gru</span></div></div></div></div>
 </section>
 
 <section class="feat" id="kalendarz" aria-labelledby="f3">
@@ -124,11 +134,11 @@
     <h2 id="f3">Cały tydzień na jednym ekranie</h2>
     <p>Zajęcia, kolokwia i egzaminy w widoku miesiąca, tygodnia, dnia albo listy. Każdy przedmiot ma swój kolor, więc plan czyta się na pierwszy rzut oka.</p>
     <ul><li>Odwołane zajęcia przekreślone, zaliczenia oznaczone „!”</li><li>„Mój dzień” na pulpicie — co czeka na Ciebie dziś</li><li>Własne wydarzenia obok planu uczelni</li></ul></div>
-  <div class="vis" style="background:#E6DBFF" aria-hidden="true"><div class="wk">
+  <div class="vis" style="background:#E6DBFF" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="wk">
     <div><div class="ev" style="top:4px;height:70px;background:#FF6E5B;color:#3B0E08"><span>08:00–09:30</span><b>Fizjologia</b></div><div class="ev off" style="top:120px;height:92px"><span>11:00–14:00</span><b>Mikrobiologia</b></div></div>
     <div><div class="ev" style="top:24px;height:110px;background:#7A9DFF;color:#0B1E4D"><span>08:30–11:30</span><b>Kolokwium 2</b><span class="bang">!</span></div><div class="ev" style="top:172px;height:62px;background:#FFD948;color:#3A2C05"><span>14:00–15:30</span><b>Angielski</b></div></div>
     <div><div class="ev" style="top:64px;height:100px;background:#FF9A3A;color:#3A1A05"><span>10:00–13:00</span><b>Immunologia</b></div><div class="ev" style="top:180px;height:56px;background:#B89CFF;color:#24124D"><span>14:00</span><b>Genetyka</b></div></div>
-  </div></div>
+  </div></div></div>
 </section>
 
 <section class="feat" id="grupa" aria-labelledby="f4">
@@ -136,10 +146,10 @@
     <h2 id="f4">Jeden plan dla całej grupy</h2>
     <p>Ktoś z grupy wpisuje plan zajęć i udostępnia go pod krótkim kodem. Reszta wpisuje kod i ma ten sam plan — a każda poprawka, np. przeniesiona sala, dochodzi do wszystkich.</p>
     <ul><li>Bez przepisywania planu przez każdą osobę osobno</li><li>Zmiany w planie od razu u całej grupy</li><li>Twoje oceny i notatki zostają tylko Twoje</li></ul></div>
-  <div class="vis" style="background:#F5EC7A" aria-hidden="true"><div class="card" style="max-width:360px">
+  <div class="vis" style="background:#F5EC7A" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="card" style="max-width:360px">
     <div class="small" style="margin-bottom:10px">Kod planu grupy</div>
     <div class="code">K7QM2X</div>
-    <div class="small" style="margin-top:14px;text-align:center">Rok 2 · semestr 3 · plan grupy 7a</div></div></div>
+    <div class="small" style="margin-top:14px;text-align:center">Rok 2 · semestr 3 · plan grupy 7a</div></div></div></div>
 </section>
 
 <section class="feat" id="przypomnienia" aria-labelledby="f5">
@@ -147,11 +157,11 @@
     <h2 id="f5">Terminy pilnują się same</h2>
     <p>Sprawozdania, zapisy na odrabianie, powtórki przed kolokwium — wszystko na kartach, z terminami i przypisanym przedmiotem.</p>
     <ul><li>Osobne karty, np. Studia, Prywatne, Zakupy</li><li>Powiadomienie, zanim termin minie</li><li>Spóźnione zadania od razu widać na czerwono</li></ul></div>
-  <div class="vis" style="background:#D4F25C" aria-hidden="true"><div class="card">
+  <div class="vis" style="background:#D4F25C" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="card">
     <div class="row" style="margin-bottom:6px"><b style="font-size:17px">Studia</b><span class="small" style="padding:2px 8px;border-radius:999px;background:var(--soft)">1/3</span></div>
     <div class="rem"><span class="dot" style="background:#d9f3e0"></span><div><div style="font-size:15px">Zapisać się na odrabianie</div><div style="font-size:12px;color:#b3261e">po terminie · Mikrobiologia</div></div><span class="chk" style="border-color:#b3261e"></span></div>
     <div class="rem"><span class="dot" style="background:#fde0de"></span><div><div style="font-size:15px">Powtórzyć układ krążenia</div><div class="small">jutro · Fizjologia</div></div><span class="chk"></span></div>
-    <div class="rem"><span class="dot" style="background:#dbe8ff"></span><div><div style="font-size:15px">Oddać sprawozdanie</div><div class="small">6 gru · Biochemia</div></div><span class="chk"></span></div></div></div>
+    <div class="rem"><span class="dot" style="background:#dbe8ff"></span><div><div style="font-size:15px">Oddać sprawozdanie</div><div class="small">6 gru · Biochemia</div></div><span class="chk"></span></div></div></div></div>
 </section>
 
 <section class="feat" id="pdf" aria-labelledby="f6">
@@ -159,8 +169,8 @@
     <h2 id="f6">Plan z uczelni w minutę</h2>
     <p>Wgrywasz plan zajęć w PDF, a Gradulo układa go w kalendarzu. Z ustawioną grupą ćwiczeniową i dziekańską zaznacza tylko Twoje zajęcia.</p>
     <ul><li>Bez ręcznego przepisywania godzin i sal</li><li>Przed zapisaniem widzisz, co zostanie dodane</li><li>Plan od razu możesz udostępnić grupie</li></ul></div>
-  <div class="vis" style="background:#91AEFF" aria-hidden="true"><div class="pdf"><b style="font-size:13px">plan_7a.pdf</b><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i style="width:70%"></i></div><span class="arrow">→</span><div class="card" style="width:auto;padding:14px 16px;display:grid;gap:8px">
-    <span class="st" style="background:#FF6E5B;color:#3B0E08;font-size:15px">Fizjologia</span><span class="st" style="background:#7A9DFF;color:#0B1E4D;font-size:15px">Biochemia</span><span class="st" style="background:#C6EC45;color:#22300A;font-size:15px">Mikrobiologia</span></div></div>
+  <div class="vis" style="background:#91AEFF" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="pdf"><b style="font-size:13px">plan_7a.pdf</b><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i style="width:70%"></i></div><span class="arrow">→</span><div class="card" style="width:auto;padding:14px 16px;display:grid;gap:8px">
+    <span class="st" style="background:#FF6E5B;color:#3B0E08;font-size:15px">Fizjologia</span><span class="st" style="background:#7A9DFF;color:#0B1E4D;font-size:15px">Biochemia</span><span class="st" style="background:#C6EC45;color:#22300A;font-size:15px">Mikrobiologia</span></div></div></div>
 </section>
 
 <section class="feat" id="wszedzie" aria-labelledby="f7">
@@ -168,10 +178,10 @@
     <h2 id="f7">Te same dane wszędzie</h2>
     <p>Logujesz się kodem z maila — bez hasła. Oceny i plan synchronizują się między telefonem a komputerem, a stronę możesz dodać do ekranu początkowego telefonu jak aplikację.</p>
     <ul><li>Działa w przeglądarce, także bez internetu po pierwszym otwarciu</li><li>Twoje oceny widzisz tylko Ty</li><li>Konto usuniesz jednym przyciskiem w Ustawieniach</li></ul></div>
-  <div class="vis" style="background:var(--soft)" aria-hidden="true"><div class="card" style="max-width:300px;text-align:center">
+  <div class="vis" style="background:var(--soft)" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="card" style="max-width:300px;text-align:center">
     <div class="small">Kod do logowania</div>
     <div class="big" style="font-size:52px;letter-spacing:.12em;margin:10px 0 6px">482 913</div>
-    <div class="small">wysłany na anna@student.edu.pl</div></div></div>
+    <div class="small">wysłany na anna@student.edu.pl</div></div></div></div>
 </section>
 
 <section class="cta" aria-labelledby="c">
@@ -182,5 +192,21 @@
 </main>
 <p class="foot">Gradulo · <a href="prywatnosc.html">Polityka prywatności</a></p>
 </div>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var feats = document.querySelectorAll('.feat');
+  if (!('IntersectionObserver' in window)) { feats.forEach(function (f) { f.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.25 });
+  feats.forEach(function (f) { io.observe(f); });
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.vis').forEach(function (v) {
+    var tl = v.querySelector('.tilt'), raf = 0, nx = 0, ny = 0;
+    var put = function () { raf = 0; tl.style.setProperty('--nx', nx.toFixed(3)); tl.style.setProperty('--ny', ny.toFixed(3)); };
+    v.addEventListener('pointermove', function (e) { var r = v.getBoundingClientRect(); nx = (e.clientX - r.left) / r.width * 2 - 1; ny = (e.clientY - r.top) / r.height * 2 - 1; if (!raf) raf = requestAnimationFrame(put); });
+    v.addEventListener('pointerleave', function () { nx = ny = 0; if (!raf) raf = requestAnimationFrame(put); });
+  });
+})();
+</script>
 </body>
 </html>
