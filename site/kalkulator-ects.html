@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator ECTS — ile punktów brakuje do zaliczenia roku | Gradulo</title>
+<meta name="description" content="Darmowy kalkulator punktów ECTS: wpisz przedmioty i sprawdź, ile ECTS masz, ile brakuje do 60 na rok (30 na semestr) i ile zdobędziesz po zaliczeniu reszty.">
+<link rel="canonical" href="https://gradulo.app/kalkulator-ects.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gradulo">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Kalkulator ECTS — ile punktów brakuje do zaliczenia roku">
+<meta property="og:description" content="Darmowy kalkulator punktów ECTS: wpisz przedmioty i sprawdź, ile ECTS masz, ile brakuje do 60 na rok (30 na semestr) i ile zdobędziesz po zaliczeniu reszty.">
+<meta property="og:url" content="https://gradulo.app/kalkulator-ects.html">
+<meta property="og:image" content="https://gradulo.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/favicon-32.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Kalkulator punktów ECTS", "url": "https://gradulo.app/kalkulator-ects.html", "inLanguage": "pl", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}, "publisher": {"@type": "Organization", "name": "Gradulo", "url": "https://gradulo.app/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ile punktów ECTS trzeba zdobyć na rok studiów?", "acceptedAnswer": {"@type": "Answer", "text": "Żeby zaliczyć rok, trzeba zebrać 60 punktów ECTS — 30 za semestr."}}, {"@type": "Question", "name": "Czym jest deficyt punktów ECTS?", "acceptedAnswer": {"@type": "Answer", "text": "To brakujące punkty z niezaliczonych przedmiotów. Czy i ile punktów deficytu pozwala przejść dalej (np. na wpis warunkowy), określa regulamin studiów Twojej uczelni."}}, {"@type": "Question", "name": "Czy ocena wpływa na liczbę punktów ECTS?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Punkty ECTS przypisane do przedmiotu dostajesz za jego zaliczenie, niezależnie od oceny. Ocena liczy się za to do średniej."}}]}]}</script>
+<style>
+  @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  :root{--ink:#111214;--mute:#55525c;--soft:#f4f4f1;--line:rgba(17,18,20,.09);--disp:"Bricolage Grotesque","Inter",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  .nav{display:flex;align-items:center;gap:28px;padding:22px 0}
+  .logo{font-family:var(--disp);font-size:26px;font-weight:700;letter-spacing:-.03em;text-decoration:none}
+  .links{display:flex;gap:24px;font-size:15px;font-weight:500;margin-right:auto}
+  .links a{text-decoration:none}.links a:hover{color:var(--mute)}
+  .links a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-decoration:none;border:0;font-family:inherit;cursor:pointer}
+  .hero{text-align:center;padding:44px 0 28px}
+  h1{margin:0 auto;max-width:860px;font-family:var(--disp);font-size:clamp(36px,5.6vw,70px);font-weight:700;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
+  .hl{display:inline-block;padding:0 .2em .06em;border-radius:.2em}.hl1{background:#E6DBFF;color:#6A35D6}.hl2{background:#D4F25C;color:#2F3A0E}
+  .lead{margin:18px auto 0;max-width:620px;font-size:18px;color:var(--mute);text-wrap:pretty}
+  .calc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start;margin:10px 0 56px}
+  .box{background:#fff;border-radius:26px;padding:24px;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(17,18,20,.08)}
+  .box h2{margin:0 0 14px;font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .hd,.r{display:grid;grid-template-columns:minmax(0,1fr) 84px 150px 36px;gap:8px;align-items:center}
+  .hd{font-size:12px;font-weight:600;color:var(--mute);padding:0 2px 6px}
+  .r{margin-bottom:8px}
+  input,select{width:100%;height:44px;border:0;border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;font-size:15px;color:var(--ink)}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#55525c 50%),linear-gradient(135deg,#55525c 50%,transparent 50%);background-position:calc(100% - 16px) 19px,calc(100% - 11px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+  .x{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:20px;cursor:pointer}.x:hover{background:var(--soft);color:var(--ink)}
+  .add{margin-top:6px;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--soft);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.add:hover{background:#ebebe7}
+  .mode{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--soft);margin:0 0 16px}
+  .mode button{height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+  .mode button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(17,18,20,.12);font-weight:600}
+  .res{position:sticky;top:16px}
+  .avg{font-family:var(--disp);font-size:84px;font-weight:800;letter-spacing:-.05em;line-height:1}
+  .sub{margin:8px 0 0;color:var(--mute);font-size:15px}
+  .goal{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .goal label{font-size:12px;font-weight:600;color:var(--mute);display:grid;gap:4px}
+  .need{grid-column:1/-1;margin:4px 0 0;padding:12px 14px;border-radius:14px;background:#f2f9dc;font-size:15px}
+  .need.bad{background:#fde8e4}.need:empty{display:none}
+  .promo{margin-top:16px;font-size:14px;color:var(--mute)}.promo a{font-weight:600;color:var(--ink)}
+  article{max-width:720px;margin:0 auto 40px}
+  article h2{margin:36px 0 10px;font-family:var(--disp);font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+  article p,article li{font-size:17px;color:#2c2b31}
+  .ex{padding:16px 18px;border-radius:16px;background:var(--soft);font-size:16px}
+  .cta{margin:40px 0 56px;padding:48px 32px;border-radius:32px;background:#111214;color:#fff;text-align:center}
+  .cta h2{margin:0 0 10px;font-family:var(--disp);font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.035em;color:#fff}.cta p{margin:0 auto 26px;max-width:560px;color:#c9c9cf;font-size:17px}
+  .cta .pill{background:#D4F25C;color:#111214;height:54px;padding:0 30px;font-size:17px}
+  .foot{margin:0 0 40px;font-size:13px;color:var(--mute);text-align:center}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:899px){.wrap{padding:0 18px}.nav{gap:14px;padding:16px 0}.links{gap:16px;font-size:14px}.pill{height:42px;padding:0 18px}.calc{grid-template-columns:1fr}.res{position:static}.lead{font-size:16.5px}}
+  @media (max-width:520px){.nav .links{display:none}.logo{margin-right:auto}.hd,.r{grid-template-columns:minmax(0,1fr) 64px 118px 32px;gap:6px}.box{padding:18px}.avg{font-size:68px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><a class="logo" href="./?start">Gradulo</a>
+  <nav class="links" aria-label="Strona"><a href="funkcje.html">Funkcje</a><a href="kalkulator-sredniej.html">Kalkulator średniej</a><a href="kalkulator-ects.html" aria-current="page">Kalkulator ECTS</a><a href="stypendium-rektora.html">Stypendium rektora</a></nav>
+  <a class="pill" href="./#zaloguj">Zaloguj się</a></header>
+<main>
+<section class="hero" aria-labelledby="t">
+  <h1 id="t">Kalkulator <span class="hl hl2">punktów ECTS</span></h1>
+  <p class="lead">Sprawdź, ile punktów ECTS już masz, ile brakuje do zaliczenia roku albo semestru i ile zdobędziesz, gdy zaliczysz resztę. Bez logowania.</p>
+</section>
+<section class="calc" aria-label="Kalkulator ECTS">
+  <div class="box">
+    <h2>Twoje przedmioty</h2>
+    <div class="mode" role="group" aria-label="Okres"><button type="button" data-m="60" aria-pressed="true">Rok · 60 ECTS</button><button type="button" data-m="30" aria-pressed="false">Semestr · 30 ECTS</button></div>
+    <div class="hd" aria-hidden="true"><span>Przedmiot</span><span>ECTS</span><span>Status</span><span></span></div>
+    <div id="rows"></div>
+    <button type="button" class="add" id="add">+ Dodaj przedmiot</button>
+  </div>
+  <div class="box res" aria-live="polite">
+    <div style="font-size:13px;font-weight:600;color:var(--mute)">Zdobyte punkty ECTS</div>
+    <div class="avg" id="got">0</div>
+    <p class="sub" id="sum">z 60 potrzebnych na rok</p>
+    <div class="bar" style="height:12px;border-radius:7px;background:#ececea;overflow:hidden;margin:16px 0 6px"><i id="fill" style="display:block;height:100%;width:0;border-radius:7px;background:#D4F25C"></i></div>
+    <p class="need" id="need"></p>
+    <p class="promo">Gradulo pilnuje ECTS i progów zaliczeń przez cały semestr. <a href="./?start">Zobacz Gradulo →</a></p>
+  </div>
+</section>
+<article>
+  <h2>Ile punktów ECTS na rok i semestr?</h2>
+  <p>Żeby zaliczyć rok studiów, trzeba zebrać 60 punktów ECTS — po 30 za semestr. Każdy przedmiot ma przypisaną liczbę punktów, którą dostajesz za jego zaliczenie, niezależnie od oceny. Ocena liczy się za to do <a href="kalkulator-sredniej.html">średniej ważonej</a>.</p>
+  <h2>Deficyt punktów ECTS</h2>
+  <p>Gdy nie zaliczysz przedmiotu, brakuje Ci jego punktów — to deficyt. Czy z deficytem możesz przejść na kolejny rok (np. na wpis warunkowy) i ile punktów wolno Ci „mieć w plecy”, zależy od regulaminu studiów Twojej uczelni. Sprawdź go, zanim zaplanujesz poprawki.</p>
+  <p class="ex"><b>Przykład:</b> masz zaliczone przedmioty za 48 ECTS, a w trakcie jeszcze dwa po 6 ECTS. Po ich zaliczeniu będzie 60 — rok zaliczony. Jeśli jednego nie zaliczysz, zabraknie 6 punktów.</p>
+</article>
+<section class="cta" aria-labelledby="c">
+  <h2 id="c">ECTS i progi zaliczeń w jednym miejscu</h2>
+  <p>W Gradulo wpisujesz przedmioty raz — punkty, średnia, progi kolokwiów i nieobecności liczą się same. Za darmo, w przeglądarce i na telefonie.</p>
+  <a class="pill" href="./#zaloguj">Załóż konto za darmo</a>
+</section>
+</main>
+<p class="foot">Gradulo · <a href="funkcje.html">Funkcje</a> · <a href="kalkulator-sredniej.html">Kalkulator średniej ważonej</a> · <a href="kalkulator-ects.html">Kalkulator ECTS</a> · <a href="stypendium-rektora.html">Średnia do stypendium rektora</a> · <a href="prywatnosc.html">Polityka prywatności</a></p>
+</div>
+<script>
+(function () {
+  var KEY = 'gradulo.ects', ST = [['ok', 'zaliczony'], ['now', 'w trakcie'], ['no', 'niezaliczony']];
+  var st = { m: 60, rows: [{ n: '', e: '', s: 'ok' }, { n: '', e: '', s: 'now' }, { n: '', e: '', s: 'now' }] };
+  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.rows)) st = s; } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (v) { var n = parseFloat(String(v || '').replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
+  var f = function (v) { return String(Math.round(v * 10) / 10).replace('.', ','); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  function draw() {
+    $('rows').innerHTML = st.rows.map(function (r, i) {
+      return '<div class="r"><input data-i="' + i + '" data-k="n" value="' + esc(r.n) + '" placeholder="np. Anatomia" aria-label="Przedmiot ' + (i + 1) + '">' +
+        '<input data-i="' + i + '" data-k="e" value="' + esc(r.e) + '" inputmode="decimal" placeholder="ECTS" aria-label="ECTS ' + (i + 1) + '">' +
+        '<select data-i="' + i + '" data-k="s" aria-label="Status ' + (i + 1) + '">' + ST.map(function (o) { return '<option value="' + o[0] + '"' + (r.s === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+        '<button type="button" class="x" data-del="' + i + '" aria-label="Usuń przedmiot ' + (i + 1) + '">×</button></div>';
+    }).join('');
+    document.querySelectorAll('.mode button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.m === st.m)); });
+    calc();
+  }
+  function calc() {
+    var ok = 0, now = 0, no = 0, T = st.m;
+    st.rows.forEach(function (r) { var e = num(r.e); if (r.s === 'ok') ok += e; else if (r.s === 'now') now += e; else no += e; });
+    $('got').textContent = f(ok); $('sum').textContent = 'z ' + T + ' potrzebnych na ' + (T === 60 ? 'rok' : 'semestr');
+    $('fill').style.width = Math.min(100, ok / T * 100) + '%';
+    var nd = $('need'), miss = Math.max(0, T - ok), after = ok + now; nd.className = 'need';
+    if (!ok && !now && !no) { nd.textContent = 'Wpisz przedmioty i ich punkty ECTS.'; return; }
+    if (ok >= T) { nd.textContent = 'Masz komplet — ' + f(ok) + ' ECTS. ' + (T === 60 ? 'Rok' : 'Semestr') + ' zaliczony punktowo.'; return; }
+    var t = 'Brakuje ' + f(miss) + ' ECTS. ';
+    if (now) t += after >= T ? 'Gdy zaliczysz to, co w trakcie (' + f(now) + ' ECTS), będzie komplet.' : 'Po zaliczeniu tego, co w trakcie, będzie ' + f(after) + ' — wciąż zabraknie ' + f(T - after) + '.';
+    if (no) t += ' Niezaliczone: ' + f(no) + ' ECTS — to Twój deficyt, jeśli nie zdasz poprawek.';
+    nd.textContent = t; if (after < T) nd.className = 'need bad';
+  }
+  document.addEventListener('input', function (e) { var t = e.target; if (!t.dataset.k || t.tagName === 'SELECT') return; st.rows[+t.dataset.i][t.dataset.k] = t.value; save(); calc(); });
+  document.addEventListener('change', function (e) { var t = e.target; if (t.tagName === 'SELECT' && t.dataset.k) { st.rows[+t.dataset.i].s = t.value; save(); calc(); } });
+  document.addEventListener('click', function (e) { var t = e.target;
+    if (t.dataset.del != null) { st.rows.splice(+t.dataset.del, 1); if (!st.rows.length) st.rows.push({ n: '', e: '', s: 'ok' }); save(); draw(); }
+    else if (t.id === 'add') { st.rows.push({ n: '', e: '', s: 'ok' }); save(); draw(); var ins = document.querySelectorAll('#rows .r:last-child input'); if (ins[0]) ins[0].focus(); }
+    else if (t.dataset.m) { st.m = +t.dataset.m; save(); draw(); } });
+  draw();
+})();
+</script>
+</body>
+</html>
