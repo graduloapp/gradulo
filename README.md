@@ -1,5 +1,7 @@
 # Gradulo — strona
 
+**[Gradulo](https://gradulo.app)** — darmowa aplikacja dla studentów: oceny i średnia ważona, punkty ECTS, plan zajęć i przypomnienia. Instagram: [@graduloapp](https://www.instagram.com/graduloapp/).
+
 Zbudowana aplikacja Gradulo (oceny, średnia, kalendarz) do otwierania w przeglądarce i instalowania na telefonie.
 Kod źródłowy jest gdzie indziej; tu jest tylko gotowa strona (`site/`).
 
