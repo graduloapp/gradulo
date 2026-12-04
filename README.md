@@ -13,9 +13,11 @@ GitHub wyłącza zaplanowane workflow po 60 dniach bez zmian w repozytorium — 
 3. Supabase → SQL Editor: uruchomić `supabase/migrate-web.sql` (strona może czytać opublikowane wersje, nic więcej).
 4. Supabase → Authentication → URL Configuration: dodać adres strony do **Redirect URLs** (np. `https://graduloapp.github.io/gradulo/`) —
    tam wraca link z maila, gdy ktoś kliknie link zamiast wpisać kod.
-5. Własna domena (np. `gradulo.pl`): plik `site/CNAME` z jedną linijką `gradulo.pl`, u rejestratora rekord CNAME `www` → `<login>.github.io`
-   i rekordy A dla domeny głównej (adresy z dokumentacji GitHub Pages), potem w Settings → Pages wpisać domenę i włączyć „Enforce HTTPS”.
-   Ten sam adres trzeba też dopisać w Supabase (punkt 4).
+5. Własna domena — zrobione: **https://gradulo.app** (kupiona na Porkbun, odnowienie 2027-12-04).
+   Porkbun → DNS (Quick Setup „GitHub”): 4 rekordy A `185.199.108–111.153`, 4 rekordy AAAA `2606:50c0:8000–8003::153`,
+   CNAME `www` → `graduloapp.github.io`. GitHub → Settings → Pages → Custom domain: `gradulo.app`, „Enforce HTTPS” włączone.
+   Przy wdrażaniu przez GitHub Actions plik `site/CNAME` nie jest potrzebny. W Supabase (punkt 4) są `https://gradulo.app/**`,
+   `https://www.gradulo.app/**` i stary adres `https://graduloapp.github.io/gradulo/**` (przekierowuje na gradulo.app).
 
 Strona pokazuje zawsze wersję opublikowaną w panelu admina — nazwa „Gradulo” pojawi się na niej razem z wersją 2.11.0.
 
