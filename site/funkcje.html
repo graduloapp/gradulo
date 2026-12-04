@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funkcje — Gradulo</title>
+<meta name="description" content="Co robi Gradulo: średnia i ECTS, progi zaliczeń, kalendarz, plan grupy pod kodem, przypomnienia i import planu z PDF.">
+<link rel="icon" href="icons/favicon-32.png">
+<style>
+  @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  :root{--ink:#111214;--mute:#55525c;--soft:#f4f4f1;--line:rgba(17,18,20,.09);--disp:"Bricolage Grotesque","Inter",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1232px;margin:0 auto;padding:0 32px}
+  .nav{display:flex;align-items:center;gap:28px;padding:22px 0}
+  .logo{font-family:var(--disp);font-size:26px;font-weight:700;letter-spacing:-.03em;text-decoration:none}
+  .links{display:flex;gap:24px;font-size:15px;font-weight:500;margin-right:auto}
+  .links a{text-decoration:none}.links a:hover{color:var(--mute)}
+  .links a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-decoration:none}
+  .hero{text-align:center;padding:56px 0 40px}
+  .kick{margin:0 0 14px;font-size:19px;font-weight:500}
+  h1{margin:0 auto;max-width:900px;font-family:var(--disp);font-size:clamp(40px,6.4vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
+  .hl{display:inline-block;padding:0 .2em .06em;border-radius:.2em}
+  .hl1{background:#E6DBFF;color:#6A35D6}.hl2{background:#D4F25C;color:#2F3A0E}
+  .lead{margin:20px auto 0;max-width:640px;font-size:18px;color:var(--mute);text-wrap:pretty}
+  .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:30px auto 0;padding:0;list-style:none;max-width:820px}
+  .jump a{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500;text-decoration:none}
+  .jump a:hover{background:#ebebe7}
+  .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
+  .feat:nth-of-type(even) .txt{order:2}
+  .tag{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink)}
+  h2{margin:14px 0 12px;font-family:var(--disp);font-size:clamp(30px,3.6vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.08}
+  .txt p{margin:0 0 16px;font-size:17px;color:var(--mute);max-width:520px}
+  .txt ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:520px}
+  .txt li{display:flex;gap:10px;font-size:16px}
+  .txt li::before{content:"✓";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--ink);color:#D4F25C;display:grid;place-items:center;font-size:12px;font-weight:800}
+  .vis{position:relative;min-height:340px;border-radius:32px;padding:34px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .card{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(17,18,20,.10);width:100%;max-width:420px}
+  .small{font-size:12px;color:var(--mute)}
+  .big{font-family:var(--disp);font-weight:800;letter-spacing:-.04em;line-height:.95}
+  .bar{height:10px;border-radius:6px;background:#ececea;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+  .st{display:inline-flex;align-items:center;padding:4px 12px 6px;border-radius:12px;font-family:var(--disp);font-weight:700;letter-spacing:-.01em;box-shadow:0 2px 6px rgba(17,18,20,.10)}
+  .row{display:flex;align-items:center;gap:12px}
+  .between{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:460px;height:260px}
+  .wk>div{position:relative;border-radius:14px;background:rgba(255,255,255,.7)}
+  .ev{position:absolute;left:4px;right:4px;border-radius:12px;padding:8px 10px;box-shadow:0 2px 6px rgba(17,18,20,.12);font-size:11px}
+  .ev b{display:block;font-family:var(--disp);font-size:14px;font-weight:700}
+  .ev.off{background:#fff!important;color:#6b6875!important;border:2px dashed #C6EC45;box-shadow:none}.ev.off b{text-decoration:line-through}
+  .bang{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
+  .code{font-family:var(--disp);font-size:44px;font-weight:800;letter-spacing:.08em;padding:12px 18px;border-radius:16px;background:var(--soft);text-align:center}
+  .rem{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .rem:first-of-type{border-top:0}
+  .dot{flex:none;width:36px;height:36px;border-radius:50%}
+  .chk{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}
+  .pdf{width:150px;height:190px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(17,18,20,.10);padding:16px;display:grid;gap:8px;align-content:start;transform:rotate(-5deg)}
+  .pdf i{display:block;height:8px;border-radius:4px;background:#e4e4e0}
+  .arrow{font-family:var(--disp);font-size:44px;font-weight:800;margin:0 18px}
+  .cta{margin:40px 0 56px;padding:52px 32px;border-radius:32px;background:#111214;color:#fff;text-align:center}
+  .cta h2{margin:0 0 10px;color:#fff}.cta p{margin:0 auto 26px;max-width:560px;color:#c9c9cf;font-size:17px}
+  .cta .pill{background:#D4F25C;color:#111214;height:54px;padding:0 30px;font-size:17px}
+  .foot{margin:0 0 40px;font-size:13px;color:var(--mute);text-align:center}
+  @media (max-width:899px){
+    .wrap{padding:0 18px}.nav{gap:14px;padding:16px 0}.links{gap:16px;font-size:14px}.pill{height:42px;padding:0 18px}
+    .hero{padding:30px 0 24px}.kick{font-size:16px}.lead{font-size:16.5px}
+    .feat{grid-template-columns:1fr;gap:24px;padding:40px 0}.feat:nth-of-type(even) .txt{order:0}
+    .vis{min-height:280px;padding:22px;border-radius:24px}.cta{padding:38px 22px;border-radius:24px}
+  }
+  @media (max-width:520px){.nav .links{display:none}.logo{margin-right:auto}.wk{height:220px}.code{font-size:34px}.arrow{margin:0 8px}.pdf{width:120px;height:160px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><a class="logo" href="./">Gradulo</a>
+  <nav class="links" aria-label="Strona"><a href="funkcje.html" aria-current="page">Funkcje</a><a href="prywatnosc.html">Prywatność</a></nav>
+  <a class="pill" href="./#zaloguj">Zaloguj się</a></header>
+
+<main>
+<section class="hero" aria-labelledby="t">
+  <p class="kick">Funkcje</p>
+  <h1 id="t">Wszystko, czego potrzebujesz <span class="hl hl1">w&nbsp;sesji</span> <span class="hl hl2">i&nbsp;semestrze</span></h1>
+  <p class="lead">Gradulo liczy, przypomina i trzyma plan za Ciebie — oceny, ECTS, kolokwia i zajęcia całej grupy w jednym miejscu. Za darmo, w przeglądarce i na telefonie.</p>
+  <ul class="jump" aria-label="Przejdź do">
+    <li><a href="#srednia">Średnia i ECTS</a></li><li><a href="#progi">Progi zaliczeń</a></li><li><a href="#kalendarz">Kalendarz</a></li>
+    <li><a href="#grupa">Plan grupy</a></li><li><a href="#przypomnienia">Przypomnienia</a></li><li><a href="#pdf">Plan z PDF</a></li><li><a href="#wszedzie">Telefon i komputer</a></li>
+  </ul>
+</section>
+
+<section class="feat" id="srednia" aria-labelledby="f1">
+  <div class="txt"><span class="tag" style="background:#D4F25C">ŚREDNIA I ECTS</span>
+    <h2 id="f1">Średnia liczy się sama</h2>
+    <p>Wpisujesz oceny, a Gradulo od razu liczy średnią ważoną punktami ECTS — za semestr, za rok i za całe studia.</p>
+    <ul><li>Prognoza średniej, zanim wszystkie oceny będą wystawione</li><li>Cel, np. 4,80, i plan, jakie oceny są do niego potrzebne</li><li>„Co jeśli…” — sprawdzasz, jak jedna ocena zmieni średnią</li></ul></div>
+  <div class="vis" style="background:#F5EC7A" aria-hidden="true"><div class="card">
+    <div class="between"><b style="font-size:13px;letter-spacing:.06em">TWÓJ CEL</b><span class="small">średnia · rok 2</span></div>
+    <div class="row" style="align-items:baseline;margin:10px 0 14px"><span class="big" style="font-size:72px">4,42</span><span style="font-size:22px;color:#55525c">→ cel 4,80</span></div>
+    <div class="bar"><i style="width:71%;background:#FF6A2B"></i></div>
+    <p style="margin:14px 0 0;font-size:14px">Brakuje Ci <b>0,38</b>. Z pozostałych 28 ECTS potrzebujesz średnio <b>4,78</b>.</p></div></div>
+</section>
+
+<section class="feat" id="progi" aria-labelledby="f2">
+  <div class="txt"><span class="tag" style="background:#FF6A2B">PROGI ZALICZEŃ</span>
+    <h2 id="f2">Wiesz, ile brakuje do zaliczenia</h2>
+    <p>Każdy przedmiot ma swoje części — kolokwia, wejściówki, egzamin — i swoje progi. Gradulo pokazuje, która część jest blisko progu i jaką ocenę trzeba dostać dalej.</p>
+    <ul><li>Wagi i progi części przedmiotu, jak w regulaminie</li><li>Limit nieobecności — widzisz, ile jeszcze możesz opuścić</li><li>Najbliższe zaliczenie przy każdym przedmiocie</li></ul></div>
+  <div class="vis" style="background:#F7C2D8" aria-hidden="true"><div class="card">
+    <div class="between"><span class="st" style="background:#7A9DFF;color:#0B1E4D;font-size:20px">Biochemia</span><span class="big" style="font-size:28px">4,0</span></div>
+    <div class="small" style="margin:10px 0 14px">10 ECTS · 1 nieobecność z 2</div>
+    <div class="between" style="font-size:14px"><span>Kolokwium 2</span><b style="color:#b3261e">min. 3,5</b></div>
+    <div class="bar" style="margin:8px 0 14px"><i style="width:58%;background:#111214"></i></div>
+    <div class="between" style="font-size:14px"><span>Egzamin</span><span class="small">8 gru</span></div></div></div>
+</section>
+
+<section class="feat" id="kalendarz" aria-labelledby="f3">
+  <div class="txt"><span class="tag" style="background:#91AEFF">KALENDARZ</span>
+    <h2 id="f3">Cały tydzień na jednym ekranie</h2>
+    <p>Zajęcia, kolokwia i egzaminy w widoku miesiąca, tygodnia, dnia albo listy. Każdy przedmiot ma swój kolor, więc plan czyta się na pierwszy rzut oka.</p>
+    <ul><li>Odwołane zajęcia przekreślone, zaliczenia oznaczone „!”</li><li>„Mój dzień” na pulpicie — co czeka na Ciebie dziś</li><li>Własne wydarzenia obok planu uczelni</li></ul></div>
+  <div class="vis" style="background:#E6DBFF" aria-hidden="true"><div class="wk">
+    <div><div class="ev" style="top:4px;height:70px;background:#FF6E5B;color:#3B0E08"><span>08:00–09:30</span><b>Fizjologia</b></div><div class="ev off" style="top:120px;height:92px"><span>11:00–14:00</span><b>Mikrobiologia</b></div></div>
+    <div><div class="ev" style="top:24px;height:110px;background:#7A9DFF;color:#0B1E4D"><span>08:30–11:30</span><b>Kolokwium 2</b><span class="bang">!</span></div><div class="ev" style="top:172px;height:62px;background:#FFD948;color:#3A2C05"><span>14:00–15:30</span><b>Angielski</b></div></div>
+    <div><div class="ev" style="top:64px;height:100px;background:#FF9A3A;color:#3A1A05"><span>10:00–13:00</span><b>Immunologia</b></div><div class="ev" style="top:180px;height:56px;background:#B89CFF;color:#24124D"><span>14:00</span><b>Genetyka</b></div></div>
+  </div></div>
+</section>
+
+<section class="feat" id="grupa" aria-labelledby="f4">
+  <div class="txt"><span class="tag" style="background:#D4F25C">PLAN GRUPY</span>
+    <h2 id="f4">Jeden plan dla całej grupy</h2>
+    <p>Ktoś z grupy wpisuje plan zajęć i udostępnia go pod krótkim kodem. Reszta wpisuje kod i ma ten sam plan — a każda poprawka, np. przeniesiona sala, dochodzi do wszystkich.</p>
+    <ul><li>Bez przepisywania planu przez każdą osobę osobno</li><li>Zmiany w planie od razu u całej grupy</li><li>Twoje oceny i notatki zostają tylko Twoje</li></ul></div>
+  <div class="vis" style="background:#F5EC7A" aria-hidden="true"><div class="card" style="max-width:360px">
+    <div class="small" style="margin-bottom:10px">Kod planu grupy</div>
+    <div class="code">K7QM2X</div>
+    <div class="small" style="margin-top:14px;text-align:center">Rok 2 · semestr 3 · plan grupy 7a</div></div></div>
+</section>
+
+<section class="feat" id="przypomnienia" aria-labelledby="f5">
+  <div class="txt"><span class="tag" style="background:#F7C2D8">PRZYPOMNIENIA</span>
+    <h2 id="f5">Terminy pilnują się same</h2>
+    <p>Sprawozdania, zapisy na odrabianie, powtórki przed kolokwium — wszystko na kartach, z terminami i przypisanym przedmiotem.</p>
+    <ul><li>Osobne karty, np. Studia, Prywatne, Zakupy</li><li>Powiadomienie, zanim termin minie</li><li>Spóźnione zadania od razu widać na czerwono</li></ul></div>
+  <div class="vis" style="background:#D4F25C" aria-hidden="true"><div class="card">
+    <div class="row" style="margin-bottom:6px"><b style="font-size:17px">Studia</b><span class="small" style="padding:2px 8px;border-radius:999px;background:var(--soft)">1/3</span></div>
+    <div class="rem"><span class="dot" style="background:#d9f3e0"></span><div><div style="font-size:15px">Zapisać się na odrabianie</div><div style="font-size:12px;color:#b3261e">po terminie · Mikrobiologia</div></div><span class="chk" style="border-color:#b3261e"></span></div>
+    <div class="rem"><span class="dot" style="background:#fde0de"></span><div><div style="font-size:15px">Powtórzyć układ krążenia</div><div class="small">jutro · Fizjologia</div></div><span class="chk"></span></div>
+    <div class="rem"><span class="dot" style="background:#dbe8ff"></span><div><div style="font-size:15px">Oddać sprawozdanie</div><div class="small">6 gru · Biochemia</div></div><span class="chk"></span></div></div></div>
+</section>
+
+<section class="feat" id="pdf" aria-labelledby="f6">
+  <div class="txt"><span class="tag" style="background:#FF6A2B">PLAN Z PDF</span>
+    <h2 id="f6">Plan z uczelni w minutę</h2>
+    <p>Wgrywasz plan zajęć w PDF, a Gradulo układa go w kalendarzu. Z ustawioną grupą ćwiczeniową i dziekańską zaznacza tylko Twoje zajęcia.</p>
+    <ul><li>Bez ręcznego przepisywania godzin i sal</li><li>Przed zapisaniem widzisz, co zostanie dodane</li><li>Plan od razu możesz udostępnić grupie</li></ul></div>
+  <div class="vis" style="background:#91AEFF" aria-hidden="true"><div class="pdf"><b style="font-size:13px">plan_7a.pdf</b><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i style="width:70%"></i></div><span class="arrow">→</span><div class="card" style="width:auto;padding:14px 16px;display:grid;gap:8px">
+    <span class="st" style="background:#FF6E5B;color:#3B0E08;font-size:15px">Fizjologia</span><span class="st" style="background:#7A9DFF;color:#0B1E4D;font-size:15px">Biochemia</span><span class="st" style="background:#C6EC45;color:#22300A;font-size:15px">Mikrobiologia</span></div></div>
+</section>
+
+<section class="feat" id="wszedzie" aria-labelledby="f7">
+  <div class="txt"><span class="tag" style="background:#E6DBFF">TELEFON I KOMPUTER</span>
+    <h2 id="f7">Te same dane wszędzie</h2>
+    <p>Logujesz się kodem z maila — bez hasła. Oceny i plan synchronizują się między telefonem a komputerem, a stronę możesz dodać do ekranu początkowego telefonu jak aplikację.</p>
+    <ul><li>Działa w przeglądarce, także bez internetu po pierwszym otwarciu</li><li>Twoje oceny widzisz tylko Ty</li><li>Konto usuniesz jednym przyciskiem w Ustawieniach</li></ul></div>
+  <div class="vis" style="background:var(--soft)" aria-hidden="true"><div class="card" style="max-width:300px;text-align:center">
+    <div class="small">Kod do logowania</div>
+    <div class="big" style="font-size:52px;letter-spacing:.12em;margin:10px 0 6px">482 913</div>
+    <div class="small">wysłany na anna@student.edu.pl</div></div></div>
+</section>
+
+<section class="cta" aria-labelledby="c">
+  <h2 id="c">Zacznij — to minuta</h2>
+  <p>Wpisz e-mail, przepisz kod z wiadomości i gotowe. Konto zakłada się samo.</p>
+  <a class="pill" href="./#zaloguj">Załóż konto za darmo</a>
+</section>
+</main>
+<p class="foot">Gradulo · <a href="prywatnosc.html">Polityka prywatności</a></p>
+</div>
+</body>
+</html>

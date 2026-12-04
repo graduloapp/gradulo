@@ -14,7 +14,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || u.origin !== location.origin) return;
   if (r.mode === 'navigate') {   // the page: the newest from the network, the kept copy when offline
     e.respondWith(fetch(u.pathname + u.search, { cache: 'no-cache', credentials: 'same-origin' })
-      .then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put('./', cp)); } return res; })
+      .then(res => { if (res.ok && /\/(index\.html)?$/.test(u.pathname)) { const cp = res.clone(); caches.open(CACHE).then(c => c.put('./', cp)); } return res; })
       .catch(() => caches.match('./').then(m => m || Response.error())));
     return;
   }
