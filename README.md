@@ -19,5 +19,10 @@ GitHub wyłącza zaplanowane workflow po 60 dniach bez zmian w repozytorium — 
    Przy wdrażaniu przez GitHub Actions plik `site/CNAME` nie jest potrzebny. W Supabase (punkt 4) są `https://gradulo.app/**`,
    `https://www.gradulo.app/**` i stary adres `https://graduloapp.github.io/gradulo/**` (przekierowuje na gradulo.app).
 
+6. Maile z kodem logowania: **Resend** (konto przez GitHub graduloapp, region UE — Irlandia), nadawca `Gradulo <kod@gradulo.app>`.
+   Porkbun → DNS: TXT `resend._domainkey` (DKIM), CNAME `send` i `rsend` (wysyłka), TXT `_dmarc`.
+   Supabase → Authentication → Emails → SMTP: `smtp.resend.com`, port 465, użytkownik `resend`, hasło = klucz API z Resend
+   („Supabase - kody logowania 2”, tylko wysyłka, tylko gradulo.app). Darmowy plan: 100 maili dziennie, 3000 miesięcznie.
+
 Strona pokazuje zawsze wersję opublikowaną w panelu admina — nazwa „Gradulo” pojawi się na niej razem z wersją 2.11.0.
 
