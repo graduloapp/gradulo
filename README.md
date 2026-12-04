@@ -9,9 +9,9 @@ GitHub wyłącza zaplanowane workflow po 60 dniach bez zmian w repozytorium — 
 
 ## Uruchomienie (raz)
 1. Repozytorium `gradulo` na GitHubie (publiczne — GitHub Pages za darmo działa dla publicznych): wrzucić zawartość tego folderu (`site/`, `.github/`, `README.md`).
-2. Settings → Pages → Source: **GitHub Actions**. Pierwszy push publikuje stronę pod `https://<login>.github.io/gradulo/`.
+2. Settings → Pages → Source: **GitHub Actions**. Pierwszy push publikuje stronę pod `https://graduloapp.github.io/gradulo/`.
 3. Supabase → SQL Editor: uruchomić `supabase/migrate-web.sql` (strona może czytać opublikowane wersje, nic więcej).
-4. Supabase → Authentication → URL Configuration: dodać adres strony do **Redirect URLs** (np. `https://<login>.github.io/gradulo/`) —
+4. Supabase → Authentication → URL Configuration: dodać adres strony do **Redirect URLs** (np. `https://graduloapp.github.io/gradulo/`) —
    tam wraca link z maila, gdy ktoś kliknie link zamiast wpisać kod.
 5. Własna domena (np. `gradulo.pl`): plik `site/CNAME` z jedną linijką `gradulo.pl`, u rejestratora rekord CNAME `www` → `<login>.github.io`
    i rekordy A dla domeny głównej (adresy z dokumentacji GitHub Pages), potem w Settings → Pages wpisać domenę i włączyć „Enforce HTTPS”.
