@@ -24,5 +24,11 @@ GitHub wyłącza zaplanowane workflow po 60 dniach bez zmian w repozytorium — 
    Supabase → Authentication → Emails → SMTP: `smtp.resend.com`, port 465, użytkownik `resend`, hasło = klucz API z Resend
    („Supabase - kody logowania 2”, tylko wysyłka, tylko gradulo.app). Darmowy plan: 100 maili dziennie, 3000 miesięcznie.
 
+7. Strona aktualizuje się sama zaraz po „Opublikuj”: w Supabase trigger `app_bundles_site_dispatch` (plik `supabase/migrate-web-dispatch.sql`)
+   prosi GitHuba o uruchomienie workflow, gdy nowa wersja trafi do `app_bundles`. Klucz: Supabase → Integrations → Vault, sekret
+   `github_dispatch` = GitHub fine-grained token „Supabase - aktualizacja strony” (tylko repo gradulo, Actions: Read and write),
+   **wygasa 2027-12-04** — wtedy wygeneruj nowy (Settings → Developer settings → Fine-grained tokens → Regenerate) i podmień w Vault.
+   Gdy klucz nie działa, strona i tak złapie wersję w ciągu ~10 minut (sprawdzanie co 10 minut zostaje jako zapas).
+
 Strona pokazuje zawsze wersję opublikowaną w panelu admina — nazwa „Gradulo” pojawi się na niej razem z wersją 2.11.0.
 
