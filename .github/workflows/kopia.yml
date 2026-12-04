@@ -23,10 +23,12 @@ jobs:
       DB_USER: postgres.oiwleiuveljvvvypezzc
     steps:
       - name: Serwer nie zasypia
-        run: curl -fsS -o /dev/null "$SB_URL/rest/v1/app_versions?select=version&limit=1" -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY"
+        run: |
+          curl -fsS -o /dev/null "$SB_URL/rest/v1/app_versions?select=version&limit=1" -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY"
       - name: Automaty GitHuba się nie wyłączają
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: for w in strona.yml kopia.yml; do gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$w/enable" && echo "$w: włączony"; done
+        run: |
+          for w in strona.yml kopia.yml; do gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$w/enable" && echo "$w: włączony"; done
       - name: Kopia bazy (zaszyfrowana)
         id: kopia
         env: { DB_PASSWORD: '${{ secrets.DB_PASSWORD }}', BACKUP_PASSWORD: '${{ secrets.BACKUP_PASSWORD }}' }
