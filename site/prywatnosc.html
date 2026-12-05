@@ -50,7 +50,7 @@
 <main>
   <div class="top"><a class="logo" href="./">Gradulo</a><a class="back" href="./">← Wróć do Gradulo</a></div>
   <h1>Polityka prywatności</h1>
-  <p class="meta">Obowiązuje od 5 grudnia 2026 r. (zaktualizowano: powiadomienia — mail o zmianach w planie grupy, wyciszanie i powiadomienia push przy zamkniętym Gradulo).</p>
+  <p class="meta">Obowiązuje od 5 grudnia 2026 r. (zaktualizowano: odczyt plików przez Gradulo — plan zajęć i oceny z PDF-u, zdjęcia, zrzutu ekranu, Excela albo Worda odczytuje Claude firmy Anthropic; Gradulo jest dla osób, które mają co najmniej 18 lat).</p>
 
   <section class="card short" aria-labelledby="krotko">
     <h2 id="krotko">W skrócie</h2>
@@ -60,6 +60,7 @@
       <li>Dane leżą na serwerach w Unii Europejskiej (Irlandia).</li>
       <li>W każdej chwili możesz pobrać kopię swoich danych i usunąć konto — sam, w Ustawieniach.</li>
       <li>Do rozwoju aplikacji liczymy tylko, z czego korzystasz (np. „otwarto kalendarz”) — nigdy Twoich ocen, przedmiotów ani notatek.</li>
+      <li>Plik, który sam wyślesz do odczytu (PDF, zdjęcie, zrzut ekranu, Excel albo Word z planem lub ocenami), czyta Claude firmy Anthropic. Gradulo go nie zapisuje, a Anthropic nie używa go do trenowania i usuwa w ciągu 30 dni.</li>
     </ul>
   </section>
 
@@ -74,12 +75,13 @@
       <tr><th>Konto</th><td>adres e-mail — do logowania kodem.</td></tr>
       <tr><th>Profil</th><td>imię, nazwisko, data urodzenia, uczelnia, kierunek oraz grupa ćwiczeniowa i dziekańska — jeśli je podasz.</td></tr>
       <tr><th>To, co wpisujesz</th><td>przedmioty, punkty ECTS, oceny, plan zajęć, wydarzenia, notatki, przypomnienia, tablice i ustawienia.</td></tr>
-      <tr><th>Grupa</th><td>gdy należysz do grupy, jej członkowie widzą Twoje imię z inicjałem nazwiska, uczelnię, kierunek i rolę w grupie, a w historii zmian — kto i kiedy zmienił plan grupy. Plan grupy (przedmioty, zajęcia, terminy zaliczeń, sale, prowadzący) widzą wszyscy jej członkowie. Twoich ocen, notatek, nieobecności, przypomnień, e-maila ani daty urodzenia grupa nie widzi. Grupa nie ma wiadomości ani pól na kontakt. Administrator może obejrzeć plan grupy tylko wtedy, gdy ktoś ją zgłosi.
+      <tr><th>Grupa</th><td>gdy należysz do grupy, jej członkowie widzą Twoje imię z inicjałem nazwiska, uczelnię, kierunek i rolę w grupie, a w historii zmian — kto i kiedy zmienił plan grupy. Plan grupy (przedmioty, zajęcia, terminy zaliczeń, przypomnienia grupy, sale, prowadzący) i emoji grupy widzą wszyscy jej członkowie. Twoich ocen, notatek, nieobecności, przypomnień, e-maila ani daty urodzenia grupa nie widzi. Grupa nie ma wiadomości ani pól na kontakt. Administrator może obejrzeć plan grupy tylko wtedy, gdy ktoś ją zgłosi.
         Gdy prosisz o dołączenie z linku członka, właściciel grupy widzi Twoje imię z inicjałem nazwiska i to, kto Cię zaprosił; prośba bez odpowiedzi wygasa po 14 dniach, a odrzucona — po 7 dniach.
         Propozycję zmiany w planie widzą tylko właściciel i współredaktorzy grupy, a po jej zatwierdzeniu w historii zmian widać, kto ją zaproponował.</td></tr>
       <tr><th>Mail uczelniany</th><td>jeśli jako właściciel grupy potwierdzasz mail uczelniany, adres służy tylko do wysłania kodu i nie jest zapisywany. Zapisujemy domenę uczelni (np. wum.edu.pl) i datę potwierdzenia — członkowie grupy widzą przy niej tę domenę przez rok albo do usunięcia potwierdzenia. Do limitu wysyłek przez 2 dni przechowujemy zabezpieczony kluczem skrót (hash) adresu, z którego nie da się go odczytać.</td></tr>
       <tr><th>Powiadomienia</th><td>Twoje ustawienia powiadomień (czy chcesz maile o zmianach w planie grupy, do kiedy są wyciszone), losowy kod do linku „wypisz się” z maila oraz kiedy wysłaliśmy ostatni taki mail — żeby przychodził najwyżej raz na dobę. Mail dostajesz tylko o zmianach innych osób w planie Twojej grupy, których nie widziałeś jeszcze w aplikacji; wyłączysz go w Ustawieniach albo jednym kliknięciem z maila.
         Jeśli na danym urządzeniu włączysz powiadomienia przy zamkniętym Gradulo, zapisujemy adres subskrypcji w usłudze powiadomień tej przeglądarki (Google, Mozilla, Apple albo Microsoft), klucze, którymi szyfrujemy treść, oraz nazwę przeglądarki i systemu (np. „Chrome · Android”). Usuwamy je, gdy wyłączysz tę opcję, wylogujesz się na tym urządzeniu albo usługa zgłosi, że subskrypcja wygasła.</td></tr>
+      <tr id="ai"><th>Odczyt plików</th><td>gdy w „Wgraj plan i oceny” wybierzesz pliki (PDF, zdjęcie, zrzut ekranu, Excel, Word, CSV albo stronę HTML — z czterech ostatnich wysyłamy tylko odczytany z nich tekst) i klikniesz „Odczytaj”, wysyłamy je do Anthropic, które odczytuje z nich plan zajęć i oceny. Wynik widzisz najpierw w podglądzie — do Gradulo trafia tylko to, co zatwierdzisz. Gradulo nie zapisuje plików ani tego, co w nich jest; zapisujemy tylko, kiedy był odczyt, ile plików wysłałeś i jak duże, ile tekstu przetworzyło AI (tokeny) i czy się udało — żeby pilnować dziennego limitu i kosztów. Pliki mogą zawierać Twoje dane (np. imię, numer albumu, oceny), więc wysyłaj tylko te, które chcesz odczytać. Z tej funkcji nie musisz korzystać: plan i oceny wpiszesz też sam albo przepiszesz własnym AI.</td></tr>
       <tr><th>Opinie</th><td>treść zgłoszenia wysłanego z aplikacji, wersja aplikacji i rodzaj urządzenia.</td></tr>
       <tr><th>Statystyki użycia</th><td>które ekrany i funkcje otwierasz (najwyżej raz dziennie każde), kiedy pierwszy raz dodałeś przedmiot, ocenę, zajęcia i przypomnienie, jakie kafelki masz na pulpicie, ile wierszy poprawiłeś przy imporcie planu oraz komunikaty błędów aplikacji. <b>Bez treści</b> — nigdy oceny, nazwy przedmiotów, notatki ani plan.</td></tr>
       <tr><th>Dane techniczne</th><td>data ostatniego logowania, liczba uruchomień, wersja aplikacji, rodzaj urządzenia (np. Mac, przeglądarka na telefonie) i adres IP zapisywany przez serwer przy logowaniu.</td></tr>
@@ -89,7 +91,7 @@
   <section class="card" aria-labelledby="po-co">
     <h2 id="po-co">3. Po co i na jakiej podstawie</h2>
     <ul>
-      <li><b>Prowadzenie konta i działanie aplikacji</b> — zapisywanie i synchronizacja Twoich danych między urządzeniami, logowanie, grupy (art. 6 ust. 1 lit. b RODO — umowa o korzystanie z aplikacji).</li>
+      <li><b>Prowadzenie konta i działanie aplikacji</b> — zapisywanie i synchronizacja Twoich danych między urządzeniami, logowanie, grupy, odczyt plików, o który sam prosisz (art. 6 ust. 1 lit. b RODO — umowa o korzystanie z aplikacji).</li>
       <li><b>Bezpieczeństwo, pomoc i rozwój aplikacji</b> — dane techniczne, statystyki użycia, opinie i podstawowe dane z profilu, żeby wiedzieć, kto korzysta z aplikacji, odpowiadać na zgłoszenia i zapobiegać nadużyciom (art. 6 ust. 1 lit. f RODO — prawnie uzasadniony interes).</li>
     </ul>
   </section>
@@ -103,17 +105,18 @@
         <ul>
           <li>Supabase — serwer i baza danych (region UE, Irlandia),</li>
           <li>Resend — wysyłka maili z kodem logowania, kodem potwierdzającym mail uczelniany i maili o zmianach w planie grupy (region UE, Irlandia),</li>
+          <li>Anthropic — odczyt plików, które sam wyślesz do odczytu (Claude). Anthropic jest firmą z USA i korzysta z mechanizmów przekazywania danych zgodnych z RODO (standardowe klauzule umowne). Nie używa tych plików do trenowania modeli i automatycznie usuwa je w ciągu 30 dni — dłużej tylko wtedy, gdy wymaga tego prawo albo przy naruszeniu zasad korzystania z usługi,</li>
           <li>usługi powiadomień przeglądarek (Google, Mozilla, Apple, Microsoft) — tylko jeśli włączysz powiadomienia przy zamkniętym Gradulo; dostarczają zaszyfrowaną wiadomość do Twojej przeglądarki i nie mogą odczytać jej treści,</li>
           <li>GitHub (GitHub Pages) — udostępnianie strony gradulo.app; przy wejściu na stronę serwery GitHuba widzą adres IP i dane przeglądarki, jak każdy serwer WWW. GitHub jest firmą z USA i korzysta z mechanizmów przekazywania danych zgodnych z RODO.</li>
         </ul>
       </li>
     </ul>
-    <p>Gradulo nie wysyła Twoich danych do żadnej sztucznej inteligencji.</p>
+    <p>Do sztucznej inteligencji trafiają tylko pliki, które sam wyślesz do odczytu — nigdy Twoje oceny, plan ani notatki zapisane w Gradulo.</p>
   </section>
 
   <section class="card" aria-labelledby="jak-dlugo">
     <h2 id="jak-dlugo">5. Jak długo przechowujemy dane</h2>
-    <p>Dopóki masz konto; statystyki użycia — najdłużej 13 miesięcy. Po usunięciu konta wszystko znika z serwera od razu, a z zaszyfrowanych kopii zapasowych — najpóźniej po 30 dniach.</p>
+    <p>Dopóki masz konto; statystyki użycia i zapis odczytów plików (bez ich treści) — najdłużej 13 miesięcy. Plików wysłanych do odczytu Gradulo nie przechowuje wcale. Po usunięciu konta wszystko znika z serwera od razu, a z zaszyfrowanych kopii zapasowych — najpóźniej po 30 dniach.</p>
   </section>
 
   <section class="card" aria-labelledby="prawa">
@@ -135,7 +138,7 @@
   <section class="card" aria-labelledby="inne">
     <h2 id="inne">8. Pozostałe</h2>
     <ul>
-      <li>Gradulo jest przeznaczone dla studentów. Jeśli masz mniej niż 16 lat, nie zakładaj konta.</li>
+      <li>Gradulo jest przeznaczone dla studentów, którzy mają co najmniej 18 lat. Jeśli masz mniej niż 18 lat, nie zakładaj konta.</li>
       <li>Dane przesyłamy szyfrowanym połączeniem (HTTPS), a kopie zapasowe są zaszyfrowane.</li>
       <li>O ważnych zmianach tej polityki napiszemy w aplikacji, przy najbliższej aktualizacji.</li>
     </ul>
