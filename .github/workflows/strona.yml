@@ -6,15 +6,17 @@ on:
   push: { branches: [main] }
   schedule: [{ cron: '*/10 * * * *' }]
   workflow_dispatch:
-permissions: { contents: write, pages: write, id-token: write }
+# 8.12.2026 (badanie bezpieczeństwa N-07): uprawnienia tylko tam, gdzie są potrzebne; akcje przypięte do commitów (tag można przesunąć)
+permissions: {}
 concurrency: { group: strona, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions: { contents: write }   # commit nowej wersji strony
     outputs: { changed: '${{ steps.sync.outputs.changed }}' }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4 (poświadczenia zostają: krok niżej robi git push)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4
         with: { node-version: 22 }
       - id: sync
         run: node .github/sync.mjs
@@ -26,13 +28,14 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site && git commit -m "Gradulo ${{ steps.sync.outputs.version }}" && git pull --rebase -q && git push   # someone may have pushed meanwhile
       - if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa   # v3
         with: { path: site }
   deploy:
     needs: build
     if: github.event_name != 'schedule' || needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
       - id: d
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e   # v4
