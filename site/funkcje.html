@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Funkcje Gradulo — średnia ważona, ECTS i plan zajęć dla studentów</title>
-<meta name="description" content="Co robi Gradulo: średnia i ECTS, progi zaliczeń, kalendarz, grupy ze wspólnym planem i terminami, przypomnienia i import planu z PDF.">
+<meta name="description" content="Co robi Gradulo, na zrzutach z aplikacji: średnia i cel, progi zaliczeń, kalendarz z planem z PDF, plan grupy i tryb ciemny.">
 <link rel="canonical" href="https://gradulo.app/funkcje.html">
 <link rel="alternate" hreflang="pl" href="https://gradulo.app/funkcje.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gradulo">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:title" content="Funkcje Gradulo — średnia ważona, ECTS i plan zajęć dla studentów">
-<meta property="og:description" content="Co robi Gradulo: średnia i ECTS, progi zaliczeń, kalendarz, grupy ze wspólnym planem i terminami, przypomnienia i import planu z PDF.">
+<meta property="og:description" content="Co robi Gradulo, na zrzutach z aplikacji: średnia i cel, progi zaliczeń, kalendarz z planem z PDF, plan grupy i tryb ciemny.">
 <meta property="og:url" content="https://gradulo.app/funkcje.html">
 <meta property="og:image" content="https://gradulo.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,9 +30,10 @@
   .nav{display:flex;align-items:center;gap:28px;padding:22px 0}
   .logo{font-family:var(--disp);font-size:26px;font-weight:700;letter-spacing:-.03em;text-decoration:none}
   .links{display:flex;gap:24px;font-size:15px;font-weight:500;margin-right:auto}
-  .links a{text-decoration:none}.links a:hover{color:var(--mute)}
+  .links a{text-decoration:none;display:inline-block;padding:4px 2px}.links a:hover{color:var(--mute)}   /* target ≥ 24 px (WCAG 2.5.8) */
   .links a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
   .pill{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-decoration:none}
+  .acts{display:flex;gap:10px}.pill.sub{background:#f0f0ed;color:var(--ink)}.pill.sub:hover{background:#e6e6e2}   /* nagłówek: „Zaloguj się” szare, „Pobierz aplikację” czarne (D145) */
   .hero{text-align:center;padding:56px 0 40px}
   .kick{margin:0 0 14px;font-size:19px;font-weight:500}
   h1{margin:0 auto;max-width:900px;font-family:var(--disp);font-size:clamp(40px,6.4vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
@@ -50,28 +51,24 @@
   .txt ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:520px}
   .txt li{display:flex;gap:10px;font-size:16px}
   .txt li::before{content:"✓";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--ink);color:#D4F25C;display:grid;place-items:center;font-size:12px;font-weight:800}
-  .vis{position:relative;min-height:340px;border-radius:32px;padding:34px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .card{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(17,18,20,.10);width:100%;max-width:420px}
-  .small{font-size:12px;color:var(--mute)}
-  .big{font-family:var(--disp);font-weight:800;letter-spacing:-.04em;line-height:.95}
-  .bar{height:10px;border-radius:6px;background:#ececea;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
-  .st{display:inline-flex;align-items:center;padding:4px 12px 6px;border-radius:12px;font-family:var(--disp);font-weight:700;letter-spacing:-.01em;box-shadow:0 2px 6px rgba(17,18,20,.10)}
-  .row{display:flex;align-items:center;gap:12px}
-  .between{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-  .wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:460px;height:260px}
-  .wk>div{position:relative;border-radius:14px;background:rgba(255,255,255,.7)}
-  .ev{position:absolute;left:4px;right:4px;border-radius:12px;padding:8px 10px;box-shadow:0 2px 6px rgba(17,18,20,.12);font-size:11px}
-  .ev b{display:block;font-family:var(--disp);font-size:14px;font-weight:700}
-  .ev.off{background:#fff!important;color:#6b6875!important;border:2px dashed #C6EC45;box-shadow:none}.ev.off b{text-decoration:line-through}
-  .bang{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
-  .code{font-family:var(--disp);font-size:44px;font-weight:800;letter-spacing:.08em;padding:12px 18px;border-radius:16px;background:var(--soft);text-align:center}
-  .rem{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-  .rem:first-of-type{border-top:0}
-  .dot{flex:none;width:36px;height:36px;border-radius:50%}
-  .chk{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}
-  .pdf{width:150px;height:190px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(17,18,20,.10);padding:16px;display:grid;gap:8px;align-content:start;transform:rotate(-5deg)}
-  .pdf i{display:block;height:8px;border-radius:4px;background:#e4e4e0}
-  .arrow{font-family:var(--disp);font-size:44px;font-weight:800;margin:0 18px}
+  .note{margin:18px 0 0;font-size:13px;color:var(--mute)}
+  .vis{position:relative;min-height:340px;border-radius:32px;padding:40px 36px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  /* zrzuty z aplikacji (dane przykładowe, jasny motyw; telefon też ciemny) — retina 2×/3×, rozmiar w atrybutach width/height */
+  .shot{display:block;max-width:100%;height:auto;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(17,18,20,.14)}
+  .shot.bare{background:none;border-radius:19px}
+  .feat:nth-of-type(odd){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.feat:nth-of-type(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .stack{display:grid;grid-template:auto/minmax(0,1fr);width:100%;justify-items:center}
+  .stack>.s1{grid-area:1/1;width:100%}.stack>picture.s1 img{width:100%}
+  .stack:has(.s2){padding-bottom:14%}
+  .stack>.s2{grid-area:1/1;align-self:end;justify-self:end;width:54%;margin:0 -12px -16% 0}
+  #przedmioty .s2{width:44%}#grupa .s1{width:78%;justify-self:start}#grupa .s2{width:60%}
+  .feat.wide{grid-template-columns:minmax(0,1fr)}
+  .wide .txt{order:0!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:end}
+  .wide .txt ul{margin-bottom:16px}
+  .wide .vis{padding:48px 48px 40px}
+  .wide .s2{width:46%;margin:0 -16px -10% 0}.wide .stack:has(.s2){padding-bottom:8%}
+  .phones{display:flex;gap:24px;justify-content:center;align-items:flex-start;width:100%}
+  .shot.tel{width:42%;max-width:232px;border-radius:28px}.shot.tel+.shot.tel{margin-top:48px}
   .cta{margin:40px 0 56px;padding:52px 32px;border-radius:32px;background:#111214;color:#fff;text-align:center}
   .cta h2{margin:0 0 10px;color:#fff}.cta p{margin:0 auto 26px;max-width:560px;color:#c9c9cf;font-size:17px}
   .cta .pill{background:#D4F25C;color:#111214;height:54px;padding:0 30px;font-size:17px}
@@ -80,9 +77,12 @@
     .wrap{padding:0 18px}.nav{gap:14px;padding:16px 0}.links{gap:16px;font-size:14px}.pill{height:42px;padding:0 18px}
     .hero{padding:30px 0 24px}.kick{font-size:16px}.lead{font-size:16.5px}
     .feat{grid-template-columns:1fr;gap:24px;padding:40px 0}.feat:nth-of-type(even) .txt{order:0}
-    .vis{min-height:280px;padding:22px;border-radius:24px}.cta{padding:38px 22px;border-radius:24px}
+    .feat:nth-of-type(n){grid-template-columns:minmax(0,1fr)}
+    .vis{min-height:0;padding:24px 20px;border-radius:24px}.wide .vis{padding:24px 20px}
+    .wide .txt{grid-template-columns:1fr}.wide .txt ul{margin-bottom:0}.stack>.s2,.wide .s2{margin-right:-8px}.shot{border-radius:12px}.shot.tel{border-radius:22px}.cta{padding:38px 22px;border-radius:24px}
   }
-  @media (max-width:520px){.nav .links{display:none}.logo{margin-right:auto}.wk{height:220px}.code{font-size:34px}.arrow{margin:0 8px}.pdf{width:120px;height:160px}}
+  @media (max-width:600px){#kalendarz .s2{display:none}#kalendarz .stack{padding-bottom:0}#kalendarz picture.s1{width:72%;max-width:300px}#kalendarz picture.s1 img{border-radius:22px}}
+  @media (max-width:520px){.nav .get{display:none}.nav .links{display:none}.logo{margin-right:auto}.shot.tel+.shot.tel{margin-top:28px}.phones{gap:14px}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   html{scroll-behavior:smooth}
   /* interactivity: each section's sticker lands crooked and straightens, the picture comes in tilted and settles; on a mouse it leans toward the pointer */
@@ -102,7 +102,7 @@
 <div class="wrap">
 <header class="nav"><a class="logo" href="./?start">Gradulo</a>
   <nav class="links" aria-label="Strona"><a href="funkcje.html" aria-current="page">Funkcje</a><a href="kalkulator-sredniej.html">Kalkulator średniej</a><a href="kalkulator-ects.html">Kalkulator ECTS</a><a href="stypendium-rektora.html">Stypendium rektora</a></nav>
-  <a class="pill" href="./#zaloguj">Zaloguj się</a></header>
+  <div class="acts"><a class="pill sub" href="./#zaloguj">Zaloguj się</a><a class="pill get" href="./#mac">Pobierz aplikację</a></div></header>
 
 <main>
 <section class="hero" aria-labelledby="t">
@@ -110,89 +110,59 @@
   <h1 id="t">Wszystko, czego potrzebujesz <span class="hl hl1">w&nbsp;sesji</span> <span class="hl hl2">i&nbsp;semestrze</span></h1>
   <p class="lead">Gradulo liczy, przypomina i trzyma plan za Ciebie — oceny, ECTS, kolokwia i zajęcia całej grupy w jednym miejscu. Za darmo, w przeglądarce i na telefonie.</p>
   <ul class="jump" aria-label="Przejdź do">
-    <li><a href="#srednia">Średnia i ECTS</a></li><li><a href="#progi">Progi zaliczeń</a></li><li><a href="#kalendarz">Kalendarz</a></li>
-    <li><a href="#grupa">Plan grupy</a></li><li><a href="#przypomnienia">Przypomnienia</a></li><li><a href="#pdf">Plan z PDF</a></li><li><a href="#wszedzie">Telefon i komputer</a></li>
+    <li><a href="#srednia">Średnia i cel</a></li><li><a href="#przedmioty">Przedmioty i progi</a></li><li><a href="#kalendarz">Kalendarz</a></li><li><a href="#grupa">Grupa</a></li><li><a href="#wszedzie">Telefon i komputer</a></li>
   </ul>
+  <p class="note">Obrazki poniżej to zrzuty z aplikacji, na przykładowych danych.</p>
 </section>
 
 <section class="feat" id="srednia" aria-labelledby="f1">
-  <div class="txt"><span class="tag" style="background:#D4F25C">ŚREDNIA I ECTS</span>
+  <div class="txt"><span class="tag" style="background:#D4F25C">ŚREDNIA I CEL</span>
     <h2 id="f1">Średnia liczy się sama</h2>
-    <p>Wpisujesz oceny, a Gradulo od razu liczy średnią ważoną punktami ECTS — za semestr, za rok i za całe studia.</p>
-    <ul><li>Prognoza średniej, zanim wszystkie oceny będą wystawione</li><li>Cel, np. 4,80, i plan, jakie oceny są do niego potrzebne</li><li>„Co jeśli…” — sprawdzasz, jak jedna ocena zmieni średnią</li></ul></div>
-  <div class="vis" style="background:#F5EC7A" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="card">
-    <div class="between"><b style="font-size:13px;letter-spacing:.06em">TWÓJ CEL</b><span class="small">średnia · rok 2</span></div>
-    <div class="row" style="align-items:baseline;margin:10px 0 14px"><span class="big" style="font-size:72px">4,42</span><span style="font-size:22px;color:#55525c">→ cel 4,80</span></div>
-    <div class="bar"><i style="width:71%;background:#FF6A2B"></i></div>
-    <p style="margin:14px 0 0;font-size:14px">Brakuje Ci <b>0,38</b>. Z pozostałych 28 ECTS potrzebujesz średnio <b>4,78</b>.</p></div></div></div>
+    <p>Wpisujesz oceny, a Gradulo od razu liczy średnią ważoną punktami ECTS — za semestr, rok i całe studia. Ustawiasz cel i widzisz, ile Ci do niego brakuje.</p>
+    <ul><li>Prognoza średniej, zanim wszystkie oceny będą wystawione</li><li>„Zobacz plan do celu” — jakie oceny dadzą np. 4,80</li><li>„Co jeśli…” — sprawdzasz, jak jedna ocena zmieni średnią</li></ul></div>
+  <div class="vis" style="background:#F5EC7A"><div class="tilt stack">
+    <img class="shot s1" src="img/funkcje/cel.webp" width="608" height="280" alt="Kafelek „Twój cel” na pulpicie: średnia 4,42, cel 4,80, brakuje 0,38, z pozostałych 28 ECTS potrzeba średnio 4,78" decoding="async">
+    <img class="shot s2" src="img/funkcje/kolo.webp" width="608" height="280" alt="Koło prognozy średniej 4,42, każdy przedmiot w swoim kolorze" decoding="async"></div></div>
 </section>
 
-<section class="feat" id="progi" aria-labelledby="f2">
-  <div class="txt"><span class="tag" style="background:#FF6A2B">PROGI ZALICZEŃ</span>
-    <h2 id="f2">Wiesz, ile brakuje do zaliczenia</h2>
-    <p>Każdy przedmiot ma swoje części — kolokwia, wejściówki, egzamin — i swoje progi. Gradulo pokazuje, która część jest blisko progu i jaką ocenę trzeba dostać dalej.</p>
-    <ul><li>Wagi i progi części przedmiotu, jak w regulaminie</li><li>Limit nieobecności — widzisz, ile jeszcze możesz opuścić</li><li>Najbliższe zaliczenie przy każdym przedmiocie</li></ul></div>
-  <div class="vis" style="background:#F7C2D8" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="card">
-    <div class="between"><span class="st" style="background:#7A9DFF;color:#0B1E4D;font-size:20px">Biochemia</span><span class="big" style="font-size:28px">4,0</span></div>
-    <div class="small" style="margin:10px 0 14px">10 ECTS · 1 nieobecność z 2</div>
-    <div class="between" style="font-size:14px"><span>Kolokwium 2</span><b style="color:#b3261e">min. 3,5</b></div>
-    <div class="bar" style="margin:8px 0 14px"><i style="width:58%;background:#111214"></i></div>
-    <div class="between" style="font-size:14px"><span>Egzamin</span><span class="small">8 gru</span></div></div></div></div>
+<section class="feat" id="przedmioty" aria-labelledby="f2">
+  <div class="txt"><span class="tag" style="background:#FF6A2B">PRZEDMIOTY I PROGI</span>
+    <h2 id="f2">Każdy przedmiot jak w regulaminie</h2>
+    <p>Przedmiot dzielisz na części — ćwiczenia, seminaria, egzamin — z wagami i sposobem liczenia: średnią ważoną albo sumą punktów. Gradulo pokazuje wynik, prognozę i to, czego potrzebujesz dalej.</p>
+    <ul><li>Kolokwia, wejściówki i poprawki z datą i salą</li><li>„Ile potrzebuję” — jaki wynik da wybraną ocenę</li><li>Nieobecności z limitem przy każdym przedmiocie</li></ul></div>
+  <div class="vis" style="background:#F7C2D8"><div class="tilt stack">
+    <img class="shot s1" src="img/funkcje/przedm.webp" width="897" height="422" alt="Przedmiot Biochemia: części Ćwiczenia (suma punktów, 3,5) i Seminarium (średnia ważona, 4,25) z kolokwiami i wejściówkami" loading="lazy" decoding="async">
+    <img class="shot s2" src="img/funkcje/potrzeba.webp" width="321" height="142" alt="„Ile potrzebuję”: na 4,5 potrzebujesz średnio 90% z 2 zaplanowanych zaliczeń" loading="lazy" decoding="async"></div></div>
 </section>
 
-<section class="feat" id="kalendarz" aria-labelledby="f3">
-  <div class="txt"><span class="tag" style="background:#91AEFF">KALENDARZ</span>
-    <h2 id="f3">Cały tydzień na jednym ekranie</h2>
-    <p>Zajęcia, kolokwia i egzaminy w widoku miesiąca, tygodnia, dnia albo listy. Każdy przedmiot ma swój kolor, więc plan czyta się na pierwszy rzut oka.</p>
-    <ul><li>Odwołane zajęcia przekreślone, zaliczenia oznaczone „!”</li><li>„Mój dzień” na pulpicie — co czeka na Ciebie dziś</li><li>Własne wydarzenia obok planu uczelni</li></ul></div>
-  <div class="vis" style="background:#E6DBFF" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="wk">
-    <div><div class="ev" style="top:4px;height:70px;background:#FF6E5B;color:#3B0E08"><span>08:00–09:30</span><b>Fizjologia</b></div><div class="ev off" style="top:120px;height:92px"><span>11:00–14:00</span><b>Mikrobiologia</b></div></div>
-    <div><div class="ev" style="top:24px;height:110px;background:#7A9DFF;color:#0B1E4D"><span>08:30–11:30</span><b>Kolokwium 2</b><span class="bang">!</span></div><div class="ev" style="top:172px;height:62px;background:#FFD948;color:#3A2C05"><span>14:00–15:30</span><b>Angielski</b></div></div>
-    <div><div class="ev" style="top:64px;height:100px;background:#FF9A3A;color:#3A1A05"><span>10:00–13:00</span><b>Immunologia</b></div><div class="ev" style="top:180px;height:56px;background:#B89CFF;color:#24124D"><span>14:00</span><b>Genetyka</b></div></div>
-  </div></div></div>
+<section class="feat wide" id="kalendarz" aria-labelledby="f3">
+  <div class="txt"><div><span class="tag" style="background:#91AEFF">KALENDARZ</span>
+    <h2 id="f3">Cały plan w jednym kalendarzu</h2>
+    <p>Zajęcia, kolokwia, przypomnienia i własne wydarzenia w widoku dnia, tygodnia, miesiąca, roku albo listy. Każdy przedmiot ma swój kolor, więc plan czyta się na pierwszy rzut oka.</p></div>
+    <ul><li>Lista przedmiotów z boku — kliknięcie ukrywa przedmiot, dwuklik zostawia tylko ten</li><li>Plan z uczelni wgrasz z PDF albo zrzutu ekranu</li><li>„Edytuj wiele” — zmieniasz albo usuwasz wiele zajęć naraz</li><li>Przypomnienia z terminem przy przedmiocie, w swoim dniu</li></ul></div>
+  <div class="vis" style="background:#E6DBFF"><div class="tilt stack">
+    <picture class="s1"><source media="(max-width:600px)" srcset="img/funkcje/kal-tel.webp" width="390" height="580"><img class="shot" src="img/funkcje/kal.webp" width="1244" height="619" alt="Kalendarz, widok tygodnia 7–11 grudnia: lista przedmiotów i mały miesiąc po lewej, zajęcia w kolorach przedmiotów, przekreślone odwołane ćwiczenia" loading="lazy" decoding="async"></picture>
+    <img class="shot s2" src="img/funkcje/rok.webp" width="776" height="240" alt="Widok „Rok”: październik, listopad i grudzień z kolorowymi kropkami zajęć" loading="lazy" decoding="async"></div></div>
 </section>
 
-<section class="feat" id="grupa" aria-labelledby="f4">
-  <div class="txt"><span class="tag" style="background:#D4F25C">PLAN GRUPY</span>
-    <h2 id="f4">Jeden plan dla całej grupy</h2>
-    <p>Starosta zakłada w Gradulo grupę z planem zajęć i wysyła link. Każdy, kto dołączy, ma ten sam plan i terminy kolokwiów w kalendarzu — a każda poprawka, np. przeniesiona sala, dochodzi do wszystkich z powiadomieniem.</p>
-    <ul><li>Bez przepisywania planu przez każdą osobę osobno</li><li>Współredaktorzy i historia zmian: kto, co i kiedy</li><li>Członkowie zapraszają i proponują zmiany — za zgodą starosty</li><li>Znaczek uczelni, gdy starosta potwierdzi mail uczelniany</li><li>Twoje oceny i notatki zostają tylko Twoje</li></ul></div>
-  <div class="vis" style="background:#F5EC7A" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="card" style="max-width:360px">
-    <div class="small" style="margin-bottom:10px">Kod planu grupy</div>
-    <div class="code">K7QM2X</div>
-    <div class="small" style="margin-top:14px;text-align:center">Rok 2 · semestr 3 · plan grupy 7a</div></div></div></div>
+<section class="feat" id="grupa" aria-labelledby="f5">
+  <div class="txt"><span class="tag" style="background:#D4F25C">GRUPA</span>
+    <h2 id="f5">Jeden plan dla całej grupy</h2>
+    <p>Ktoś z grupy ją zakłada i wysyła innym link albo kod. Kto dołączy, dostaje plan grupy w swoim kalendarzu, a każda zmiana, np. przeniesiona sala, dochodzi do wszystkich.</p>
+    <ul><li>Przegląd: najbliższe zajęcia, terminy, członkowie i ostatnie zmiany</li><li>Wspólne terminy kolokwiów i egzaminów</li><li>Twoje oceny, notatki i nieobecności zostają tylko u Ciebie</li></ul></div>
+  <div class="vis" style="background:#F5EC7A"><div class="tilt stack">
+    <img class="shot s1" src="img/funkcje/grupa-terminy.webp" width="506" height="470" alt="Przegląd grupy, kafelek „Najbliższe terminy · 5”: prezentacja, kolokwia i egzamin z datami" loading="lazy" decoding="async">
+    <img class="shot s2" src="img/funkcje/grupa-osoby.webp" width="402" height="174" alt="Kafelek „Członkowie · 4” z przyciskiem „Kopiuj link do grupy”" loading="lazy" decoding="async"></div></div>
 </section>
 
-<section class="feat" id="przypomnienia" aria-labelledby="f5">
-  <div class="txt"><span class="tag" style="background:#F7C2D8">PRZYPOMNIENIA</span>
-    <h2 id="f5">Terminy pilnują się same</h2>
-    <p>Sprawozdania, zapisy na odrabianie, powtórki przed kolokwium — wszystko na kartach, z terminami i przypisanym przedmiotem.</p>
-    <ul><li>Osobne karty, np. Studia, Prywatne, Zakupy</li><li>Powiadomienie, zanim termin minie</li><li>Spóźnione zadania od razu widać na czerwono</li></ul></div>
-  <div class="vis" style="background:#D4F25C" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="card">
-    <div class="row" style="margin-bottom:6px"><b style="font-size:17px">Studia</b><span class="small" style="padding:2px 8px;border-radius:999px;background:var(--soft)">1/3</span></div>
-    <div class="rem"><span class="dot" style="background:#d9f3e0"></span><div><div style="font-size:15px">Zapisać się na odrabianie</div><div style="font-size:12px;color:#b3261e">po terminie · Mikrobiologia</div></div><span class="chk" style="border-color:#b3261e"></span></div>
-    <div class="rem"><span class="dot" style="background:#fde0de"></span><div><div style="font-size:15px">Powtórzyć układ krążenia</div><div class="small">jutro · Fizjologia</div></div><span class="chk"></span></div>
-    <div class="rem"><span class="dot" style="background:#dbe8ff"></span><div><div style="font-size:15px">Oddać sprawozdanie</div><div class="small">6 gru · Biochemia</div></div><span class="chk"></span></div></div></div></div>
-</section>
-
-<section class="feat" id="pdf" aria-labelledby="f6">
-  <div class="txt"><span class="tag" style="background:#FF6A2B">PLAN Z PDF</span>
-    <h2 id="f6">Plan z uczelni w minutę</h2>
-    <p>Wgrywasz plan zajęć w PDF, a Gradulo układa go w kalendarzu. Z ustawioną grupą ćwiczeniową i dziekańską zaznacza tylko Twoje zajęcia.</p>
-    <ul><li>Bez ręcznego przepisywania godzin i sal</li><li>Przed zapisaniem widzisz, co zostanie dodane</li><li>Plan od razu możesz udostępnić grupie</li></ul></div>
-  <div class="vis" style="background:#91AEFF" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="pdf"><b style="font-size:13px">plan_7a.pdf</b><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i style="width:70%"></i></div><span class="arrow">→</span><div class="card" style="width:auto;padding:14px 16px;display:grid;gap:8px">
-    <span class="st" style="background:#FF6E5B;color:#3B0E08;font-size:15px">Fizjologia</span><span class="st" style="background:#7A9DFF;color:#0B1E4D;font-size:15px">Biochemia</span><span class="st" style="background:#C6EC45;color:#22300A;font-size:15px">Mikrobiologia</span></div></div></div>
-</section>
-
-<section class="feat" id="wszedzie" aria-labelledby="f7">
+<section class="feat" id="wszedzie" aria-labelledby="f9">
   <div class="txt"><span class="tag" style="background:#E6DBFF">TELEFON I KOMPUTER</span>
-    <h2 id="f7">Te same dane wszędzie</h2>
+    <h2 id="f9">Te same dane wszędzie</h2>
     <p>Logujesz się kodem z maila — bez hasła. Oceny i plan synchronizują się między telefonem a komputerem, a stronę możesz dodać do ekranu początkowego telefonu jak aplikację.</p>
-    <ul><li>Działa w przeglądarce, także bez internetu po pierwszym otwarciu</li><li>Twoje oceny widzisz tylko Ty</li><li>Konto usuniesz jednym przyciskiem w Ustawieniach</li></ul></div>
-  <div class="vis" style="background:var(--soft)" aria-hidden="true"><div class="tilt" style="display:flex;align-items:center;justify-content:center;width:100%"><div class="card" style="max-width:300px;text-align:center">
-    <div class="small">Kod do logowania</div>
-    <div class="big" style="font-size:52px;letter-spacing:.12em;margin:10px 0 6px">482 913</div>
-    <div class="small">wysłany na anna@student.edu.pl</div></div></div></div>
+    <ul><li>Tryb ciemny: Ustawienia › Wygląd › Motyw</li><li>Działa w przeglądarce, także bez internetu po pierwszym otwarciu</li><li>Twoje oceny widzisz tylko Ty</li></ul></div>
+  <div class="vis" style="background:#D4F25C"><div class="tilt phones">
+    <img class="shot tel" src="img/funkcje/tel-jasny.webp" width="390" height="844" alt="Pulpit na telefonie w jasnym motywie: cel, koło średniej i przypomnienia" loading="lazy" decoding="async">
+    <img class="shot tel" src="img/funkcje/tel-ciemny.webp" width="390" height="844" alt="Ten sam pulpit na telefonie w trybie ciemnym" loading="lazy" decoding="async"></div></div>
 </section>
 
 <section class="cta" aria-labelledby="c">

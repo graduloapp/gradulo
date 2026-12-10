@@ -31,9 +31,10 @@
   .nav{display:flex;align-items:center;gap:28px;padding:22px 0}
   .logo{font-family:var(--disp);font-size:26px;font-weight:700;letter-spacing:-.03em;text-decoration:none}
   .links{display:flex;gap:24px;font-size:15px;font-weight:500;margin-right:auto}
-  .links a{text-decoration:none}.links a:hover{color:var(--mute)}
+  .links a{text-decoration:none;display:inline-block;padding:4px 2px}.links a:hover{color:var(--mute)}   /* target ≥ 24 px (WCAG 2.5.8) */
   .links a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
   .pill{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-decoration:none;border:0;font-family:inherit;cursor:pointer}
+  .acts{display:flex;gap:10px}.pill.sub{background:#f0f0ed;color:var(--ink)}.pill.sub:hover{background:#e6e6e2}   /* nagłówek: „Zaloguj się” szare, „Pobierz aplikację” czarne (D145) */
   .hero{text-align:center;padding:44px 0 28px}
   h1{margin:0 auto;max-width:860px;font-family:var(--disp);font-size:clamp(36px,5.6vw,70px);font-weight:700;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
   .hl{display:inline-block;padding:0 .2em .06em;border-radius:.2em}.hl1{background:#E6DBFF;color:#6A35D6}.hl2{background:#D4F25C;color:#2F3A0E}
@@ -69,7 +70,7 @@
   .foot{margin:0 0 40px;font-size:13px;color:var(--mute);text-align:center}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:899px){.wrap{padding:0 18px}.nav{gap:14px;padding:16px 0}.links{gap:16px;font-size:14px}.pill{height:42px;padding:0 18px}.calc{grid-template-columns:1fr}.res{position:static}.lead{font-size:16.5px}}
-  @media (max-width:520px){.nav .links{display:none}.logo{margin-right:auto}.hd,.r{grid-template-columns:minmax(0,1fr) 64px 118px 32px;gap:6px}.box{padding:18px}.avg{font-size:68px}}
+  @media (max-width:520px){.nav .get{display:none}.nav .links{display:none}.logo{margin-right:auto}.hd,.r{grid-template-columns:minmax(0,1fr) 64px 118px 32px;gap:6px}.box{padding:18px}.avg{font-size:68px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://gradulo.app/#org","name":"Gradulo","alternateName":"Gradulo.app","url":"https://gradulo.app/","logo":"https://gradulo.app/icons/icon-512.png","sameAs":["https://www.instagram.com/graduloapp/"],"areaServed":"PL"}</script>
 </head>
@@ -77,7 +78,7 @@
 <div class="wrap">
 <header class="nav"><a class="logo" href="./?start">Gradulo</a>
   <nav class="links" aria-label="Strona"><a href="funkcje.html">Funkcje</a><a href="kalkulator-sredniej.html">Kalkulator średniej</a><a href="kalkulator-ects.html" aria-current="page">Kalkulator ECTS</a><a href="stypendium-rektora.html">Stypendium rektora</a></nav>
-  <a class="pill" href="./#zaloguj">Zaloguj się</a></header>
+  <div class="acts"><a class="pill sub" href="./#zaloguj">Zaloguj się</a><a class="pill get" href="./#mac">Pobierz aplikację</a></div></header>
 <main>
 <section class="hero" aria-labelledby="t">
   <h1 id="t">Kalkulator <span class="hl hl2">punktów ECTS</span></h1>
