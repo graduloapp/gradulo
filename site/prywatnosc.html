@@ -50,7 +50,7 @@
 <main>
   <div class="top"><a class="logo" href="./">Gradulo</a><a class="back" href="./">← Wróć do Gradulo</a></div>
   <h1>Polityka prywatności</h1>
-  <p class="meta">Obowiązuje od 8 grudnia 2026 r. (zaktualizowano: na liście firm obsługujących Gradulo dopisany Cloudflare, który pośredniczy w ruchu do strony; wcześniej, 5 grudnia: odczyt plików przez Gradulo — plan zajęć i oceny z PDF-u, zdjęcia, zrzutu ekranu, Excela albo Worda odczytuje Claude firmy Anthropic; Gradulo jest dla osób, które mają co najmniej 18 lat).</p>
+  <p class="meta">Obowiązuje od 8 grudnia 2026 r. (zaktualizowano 11 grudnia: opinie mogą mieć ocenę 1–5 i zgodę na odpowiedź e-mailem; wcześniej: na liście firm obsługujących Gradulo dopisany Cloudflare, który pośredniczy w ruchu do strony; wcześniej, 5 grudnia: odczyt plików przez Gradulo — plan zajęć i oceny z PDF-u, zdjęcia, zrzutu ekranu, Excela albo Worda odczytuje Claude firmy Anthropic; Gradulo jest dla osób, które mają co najmniej 18 lat).</p>
 
   <section class="card short" aria-labelledby="krotko">
     <h2 id="krotko">W skrócie</h2>
@@ -82,8 +82,8 @@
       <tr><th>Powiadomienia</th><td>Twoje ustawienia powiadomień (czy chcesz maile o zmianach w planie grupy, do kiedy są wyciszone), losowy kod do linku „wypisz się” z maila oraz kiedy wysłaliśmy ostatni taki mail — żeby przychodził najwyżej raz na dobę. Mail dostajesz tylko o zmianach innych osób w planie Twojej grupy, których nie widziałeś jeszcze w aplikacji; wyłączysz go w Ustawieniach albo jednym kliknięciem z maila.
         Jeśli na danym urządzeniu włączysz powiadomienia przy zamkniętym Gradulo, zapisujemy adres subskrypcji w usłudze powiadomień tej przeglądarki (Google, Mozilla, Apple albo Microsoft), klucze, którymi szyfrujemy treść, oraz nazwę przeglądarki i systemu (np. „Chrome · Android”). Usuwamy je, gdy wyłączysz tę opcję, wylogujesz się na tym urządzeniu albo usługa zgłosi, że subskrypcja wygasła.</td></tr>
       <tr id="ai"><th>Odczyt plików</th><td>gdy w „Wgraj plan i oceny” wybierzesz pliki (PDF, zdjęcie, zrzut ekranu, Excel, Word, CSV albo stronę HTML — z czterech ostatnich wysyłamy tylko odczytany z nich tekst) i klikniesz „Odczytaj”, wysyłamy je do Anthropic, które odczytuje z nich plan zajęć i oceny. Wynik widzisz najpierw w podglądzie — do Gradulo trafia tylko to, co zatwierdzisz. Gradulo nie zapisuje plików ani tego, co w nich jest; zapisujemy tylko, kiedy był odczyt, ile plików wysłałeś i jak duże, ile tekstu przetworzyło AI (tokeny) i czy się udało — żeby pilnować dziennego limitu i kosztów. Pliki mogą zawierać Twoje dane (np. imię, numer albumu, oceny), więc wysyłaj tylko te, które chcesz odczytać. Z tej funkcji nie musisz korzystać: plan i oceny wpiszesz też sam albo przepiszesz własnym AI.</td></tr>
-      <tr><th>Opinie</th><td>treść zgłoszenia wysłanego z aplikacji, wersja aplikacji i rodzaj urządzenia.</td></tr>
-      <tr><th>Statystyki użycia</th><td>które ekrany i funkcje otwierasz (najwyżej raz dziennie każde), kiedy pierwszy raz dodałeś przedmiot, ocenę, zajęcia i przypomnienie, jakie kafelki masz na pulpicie, ile wierszy poprawiłeś przy imporcie planu oraz komunikaty błędów aplikacji. <b>Bez treści</b> — nigdy oceny, nazwy przedmiotów, notatki ani plan.</td></tr>
+      <tr><th>Opinie</th><td>to, co wyślesz w „Twojej opinii”: rodzaj (błąd, pomysł albo inne), treść, ocenę Gradulo od 1 do 5 (jeśli ją podasz) oraz wersję aplikacji i platformę (Mac, przeglądarka albo telefon) — dołączamy je zawsze, bo pomagają znaleźć błąd. Opinia jest przypisana do Twojego konta; odpowiadamy na nią w aplikacji, a na Twój e-mail piszemy <b>tylko wtedy, gdy zaznaczysz „Możecie mi odpisać na e-mail”</b>.</td></tr>
+      <tr><th>Statystyki użycia</th><td>które ekrany i funkcje otwierasz (najwyżej raz dziennie każde), kiedy pierwszy raz dodałeś przedmiot, ocenę, zajęcia i przypomnienie, jakie kafelki masz na pulpicie, ile wierszy poprawiłeś przy imporcie planu oraz komunikaty błędów aplikacji. Raz w tygodniu także profil do statystyk — <b>tylko przedziały</b>: wiek (np. 20–21), płeć, stopień i tryb studiów (jeśli podasz je w Profilu), uczelnia, grupa kierunków (np. „medyczne”), rok studiów, przedział średniej (np. 4,0–4,49), ECTS i liczby przedmiotów, czy jesteś w grupie, rodzaj urządzenia i motyw. Statystyki nie są przypisane do konta, tylko do skrótu, z którego nie da się odczytać, kim jesteś. <b>Bez treści</b> — nigdy data urodzenia, dokładna średnia, oceny, nazwy przedmiotów, notatki ani plan.</td></tr>
       <tr><th>Dane techniczne</th><td>data ostatniego logowania, liczba uruchomień, wersja aplikacji, rodzaj urządzenia (np. Mac, przeglądarka na telefonie) i adres IP zapisywany przez serwer przy logowaniu.</td></tr>
     </table>
   </section>
@@ -100,7 +100,7 @@
     <h2 id="kto-widzi">4. Kto widzi Twoje dane</h2>
     <ul>
       <li><b>Ty</b> — wszystko, na każdym urządzeniu, na którym się zalogujesz.</li>
-      <li><b>Administrator</b> w panelu aplikacji widzi adres e-mail, imię, nazwisko, uczelnię, kierunek, datę urodzenia i dane techniczne, a ze statystyk użycia — tylko sumy dla wszystkich użytkowników (np. „40 osób używa kalendarza”). Panel nie pokazuje ocen, planu ani notatek; administrator nie przegląda ich i sięga po nie wyłącznie, gdy sam o to poprosisz (np. przy zgłoszonym błędzie) albo gdy wymaga tego prawo.</li>
+      <li><b>Administrator</b> w panelu aplikacji widzi adres e-mail, imię, nazwisko, uczelnię, kierunek, datę urodzenia i dane techniczne, a ze statystyk użycia — tylko sumy dla wszystkich użytkowników (np. „40 osób używa kalendarza”); grupa mniejsza niż 5 osób nie jest pokazywana. Panel nie pokazuje ocen, planu ani notatek; administrator nie przegląda ich i sięga po nie wyłącznie, gdy sam o to poprosisz (np. przy zgłoszonym błędzie) albo gdy wymaga tego prawo.</li>
       <li><b>Firmy, które obsługują Gradulo</b> (podmioty przetwarzające) — tylko w zakresie potrzebnym do działania aplikacji:
         <ul>
           <li>Supabase — serwer i baza danych (region UE, Irlandia),</li>
@@ -126,7 +126,7 @@
       <li>dostęp do danych i ich kopia — sam pobierzesz ją w aplikacji: Ustawienia → „Zapisz kopię (.json)”,</li>
       <li>poprawienie danych — w aplikacji, w profilu i w każdym wpisie,</li>
       <li>usunięcie konta i danych — sam, w aplikacji: Ustawienia → Konto → „Usuń konto” (od wersji 2.11.4), albo napisz na <a href="mailto:graduloapp@gmail.com">graduloapp@gmail.com</a> z adresu, na który masz konto — usuniemy je w ciągu 30 dni,</li>
-      <li>ograniczenie przetwarzania, przeniesienie danych i sprzeciw wobec przetwarzania opartego na uzasadnionym interesie — statystyki użycia wyłączysz sam: Ustawienia → Pomoc → „Wysyłaj statystyki użycia”,</li>
+      <li>ograniczenie przetwarzania, przeniesienie danych i sprzeciw wobec przetwarzania opartego na uzasadnionym interesie — statystyki użycia wyłączysz sam: Ustawienia → Pomoc → „Wysyłaj statystyki użycia” (wyłączenie usuwa też profil do statystyk),</li>
       <li>skarga do Prezesa Urzędu Ochrony Danych Osobowych (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>).</li>
     </ul>
   </section>
