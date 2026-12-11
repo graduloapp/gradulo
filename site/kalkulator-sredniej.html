@@ -16,13 +16,7 @@
 <meta property="og:image" content="https://gradulo.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/favicon-32.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Kalkulator średniej ważonej ECTS","url":"https://gradulo.app/kalkulator-sredniej.html","inLanguage":"pl","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"publisher":{"@type":"Organization","name":"Gradulo","url":"https://gradulo.app/"}},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Jak obliczyć średnią ważoną ECTS?","acceptedAnswer":{"@type":"Answer","text":"Każdą ocenę mnożysz przez liczbę punktów ECTS przedmiotu, wyniki sumujesz i dzielisz przez sumę punktów ECTS. Przykład: 5,0 za 6 ECTS i 4,0 za 2 ECTS daje (30 + 8) / 8 = 4,75."}},
-{"@type":"Question","name":"Czym różni się średnia ważona od arytmetycznej?","acceptedAnswer":{"@type":"Answer","text":"W średniej arytmetycznej każdy przedmiot liczy się tak samo. W średniej ważonej przedmiot za więcej punktów ECTS waży więcej, więc dobra ocena z dużego przedmiotu podnosi średnią mocniej."}},
-{"@type":"Question","name":"Którą średnią liczy moja uczelnia?","acceptedAnswer":{"@type":"Answer","text":"To zależy od regulaminu studiów i regulaminu stypendialnego Twojej uczelni — sprawdź, czy liczy się średnia ważona ECTS czy arytmetyczna i czy wlicza się oceny z poprawek."}},
-{"@type":"Question","name":"Ile muszę mieć z reszty przedmiotów, żeby osiągnąć cel?","acceptedAnswer":{"@type":"Answer","text":"Wpisz w kalkulatorze cel i liczbę punktów ECTS, za które nie masz jeszcze ocen. Kalkulator policzy, jakiej średniej potrzebujesz z pozostałych przedmiotów."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Kalkulator średniej ważonej ECTS", "url": "https://gradulo.app/kalkulator-sredniej.html", "inLanguage": "pl", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}, "publisher": {"@type": "Organization", "name": "Gradulo", "url": "https://gradulo.app/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jak obliczyć średnią ważoną ECTS?", "acceptedAnswer": {"@type": "Answer", "text": "Każdą ocenę mnożysz przez liczbę punktów ECTS przedmiotu, wyniki sumujesz i dzielisz przez sumę punktów ECTS. Przykład: 5,0 za 6 ECTS i 4,0 za 2 ECTS daje (30 + 8) / 8 = 4,75."}}, {"@type": "Question", "name": "Czym różni się średnia ważona od arytmetycznej?", "acceptedAnswer": {"@type": "Answer", "text": "W średniej arytmetycznej każdy przedmiot liczy się tak samo. W średniej ważonej przedmiot za więcej punktów ECTS waży więcej, więc dobra ocena z dużego przedmiotu podnosi średnią mocniej."}}, {"@type": "Question", "name": "Którą średnią liczy moja uczelnia?", "acceptedAnswer": {"@type": "Answer", "text": "To zależy od regulaminu studiów i regulaminu stypendialnego Twojej uczelni — sprawdź, czy liczy się średnia ważona ECTS czy arytmetyczna i czy wlicza się oceny z poprawek."}}, {"@type": "Question", "name": "Ile muszę mieć z reszty przedmiotów, żeby osiągnąć cel?", "acceptedAnswer": {"@type": "Answer", "text": "Wpisz w kalkulatorze cel i liczbę punktów ECTS, za które nie masz jeszcze ocen. Kalkulator policzy, jakiej średniej potrzebujesz z pozostałych przedmiotów."}}, {"@type": "Question", "name": "Czy zaliczenie bez oceny liczy się do średniej?", "acceptedAnswer": {"@type": "Answer", "text": "Zwykle nie, bo nie ma oceny. Na przykład UJ wprost podaje, że do średniej do stypendium rektora nie wlicza się zaliczeń — liczą się oceny końcowe z przedmiotów."}}, {"@type": "Question", "name": "Czy ocena 2,0 obniża średnią?", "acceptedAnswer": {"@type": "Answer", "text": "To zależy od uczelni. Na Politechnice Wrocławskiej do średniej do stypendium wlicza się także oceny niedostateczne. Sprawdź regulamin studiów swojej uczelni."}}, {"@type": "Question", "name": "Do ilu miejsc po przecinku zaokrągla się średnią?", "acceptedAnswer": {"@type": "Answer", "text": "UJ i PW zaokrąglają średnią do stypendium do dwóch miejsc po przecinku, a Politechnika Wrocławska do trzech."}}]}]}</script>
 <style>
   @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
   @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -77,6 +71,37 @@
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:899px){.wrap{padding:0 18px}.nav{gap:14px;padding:16px 0}.links{gap:16px;font-size:14px}.pill{height:42px;padding:0 18px}.calc{grid-template-columns:1fr}.res{position:static}.lead{font-size:16.5px}}
   @media (max-width:520px){.nav .get{display:none}.nav .links{display:none}.logo{margin-right:auto}.hd,.r{grid-template-columns:minmax(0,1fr) 92px 64px 32px;gap:6px}.box{padding:18px}.avg{font-size:68px}}
+  .crumb{margin:0 0 14px;font-size:14px;color:var(--mute)}.crumb a{color:var(--mute)}
+  .facts{max-width:900px;margin:0 auto 48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;list-style:none}
+  .fact{background:var(--soft);border-radius:20px;padding:18px}
+  .fact .k{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+  .fact .v{display:block;margin:6px 0 4px;font-family:var(--disp);font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .fact .d{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
+  article h3{margin:24px 0 6px;font-size:18px;font-weight:700;text-wrap:balance}
+  .tw{overflow-x:auto;margin:16px 0;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;font-weight:600;color:var(--mute);background:#fafaf8}
+  tbody tr:last-child td{border-bottom:0}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .find{display:block;margin:18px 0 0;font-size:13px;font-weight:600;color:var(--mute)}
+  .find input{margin-top:6px}
+  .sh{display:none}abbr{text-decoration:none}
+  .none{padding:12px;color:var(--mute);font-size:15px}
+  .mini{margin:32px 0;padding:22px;border-radius:24px;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(17,18,20,.08)}
+  .mini h2{margin:0 0 6px;font-size:24px}
+  .mini .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+  .mini label{font-size:12px;font-weight:600;color:var(--mute);display:grid;gap:4px}
+  .mini .need{margin-top:14px}
+  .src{padding-left:20px}.src li{font-size:15px;margin-bottom:8px}.src li{line-height:1.7}.src a{padding:3px 0}
+  .upd{font-size:14px;color:var(--mute)}
+  .unis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:0;list-style:none;margin:16px 0}
+  .unis a{display:block;height:100%;padding:14px 16px;border-radius:16px;background:var(--soft);text-decoration:none}
+  .unis a:hover{background:#ebebe7}
+  .unis b{display:block;font-size:16px}.unis span{font-size:14px;color:var(--mute)}
+  .uni-foot{margin:-24px 0 16px;font-size:13px;color:var(--mute);text-align:center}.uni-foot a,td a{display:inline-block;min-width:24px;padding:3px 0;text-align:center}
+  @media (max-width:899px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.mini .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:520px){.fact .v{font-size:24px}.mini{padding:18px}th,td{padding:9px 8px;font-size:14px}.t5 th,.t5 td{padding:8px 4px;font-size:13px}.t5 .lg{display:none}.t5 .sh{display:inline}.t5 td:first-child,.t5 th:first-child{padding-left:10px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://gradulo.app/#org","name":"Gradulo","alternateName":"Gradulo.app","url":"https://gradulo.app/","logo":"https://gradulo.app/icons/icon-512.png","sameAs":["https://www.instagram.com/graduloapp/"],"areaServed":"PL"}</script>
 </head>
@@ -120,6 +145,18 @@
   <p>W średniej arytmetycznej każdy przedmiot liczy się tak samo. W ważonej liczą się punkty ECTS, więc dobra ocena z dużego przedmiotu podnosi średnią mocniej, a słabsza z małego — mniej ją obniża. Którą średnią bierze pod uwagę Twoja uczelnia (np. przy stypendium rektora), sprawdzisz w regulaminie studiów albo regulaminie stypendialnym — tam jest też zapisane, czy wlicza się oceny z poprawek.</p>
   <h2>Ile potrzebuję z reszty przedmiotów?</h2>
   <p>Wpisz w kalkulatorze swój cel i liczbę punktów ECTS, za które nie masz jeszcze ocen. (Ile punktów ECTS brakuje Ci do zaliczenia roku, policzysz w <a href="kalkulator-ects.html">kalkulatorze ECTS</a>; o progach do stypendium przeczytasz w <a href="stypendium-rektora.html">poradniku o średniej do stypendium rektora</a>.) Kalkulator policzy, jakiej średniej potrzebujesz z pozostałych przedmiotów — i powie wprost, jeśli cel jest już poza zasięgiem w tym semestrze.</p>
+  <h2>Jak liczą średnią uczelnie?</h2>
+  <p>Wzór jest wszędzie podobny, ale szczegóły się różnią: czy wlicza się 2,0, co z zaliczeniami bez oceny i jak się zaokrągla. Przykłady z regulaminów na rok 2026/2027:</p>
+  <div class="tw"><table><caption class="sr">Jak wybrane uczelnie liczą średnią do stypendium rektora</caption><thead><tr><th scope="col">Uczelnia</th><th scope="col">Jak liczy średnią</th></tr></thead><tbody>
+  <tr><td><a href="stypendium-rektora-uniwersytet-jagiellonski.html">UJ</a></td><td>Ważona ECTS, tylko oceny końcowe; zaliczenia bez oceny się nie liczą; 2 miejsca po przecinku.</td></tr>
+  <tr><td><a href="stypendium-rektora-politechnika-warszawska.html">PW</a></td><td>Ważona ECTS z dwóch poprzednich semestrów; 2 miejsca po przecinku.</td></tr>
+  <tr><td><a href="stypendium-rektora-politechnika-wroclawska.html">PWr</a></td><td>Ważona ECTS za rok, razem z ocenami niedostatecznymi; 3 miejsca po przecinku.</td></tr>
+  <tr><td><a href="stypendium-rektora-politechnika-poznanska.html">PP</a></td><td>Średnia ważona z poprzedniego semestru, w punktach: średnia × 100.</td></tr>
+  <tr><td><a href="stypendium-rektora-uniwersytet-warszawski.html">UW</a></td><td>Średnia za rok wg Regulaminu studiów, w punktach: 100 × (średnia − 4,00).</td></tr>
+  </tbody></table></div>
+  <p class="upd">Źródła i paragrafy są na stronie każdej uczelni. Stan na 11 grudnia 2026.</p>
+  <h2>Najczęstsze pytania</h2>
+  <h3>Czy zaliczenie bez oceny liczy się do średniej?</h3><p>Zwykle nie, bo nie ma oceny. Na przykład UJ wprost podaje, że do średniej do stypendium rektora nie wlicza się zaliczeń — liczą się oceny końcowe z przedmiotów.</p><h3>Czy ocena 2,0 obniża średnią?</h3><p>To zależy od uczelni. Na Politechnice Wrocławskiej do średniej do stypendium wlicza się także oceny niedostateczne. Sprawdź regulamin studiów swojej uczelni.</p><h3>Do ilu miejsc po przecinku zaokrągla się średnią?</h3><p>UJ i PW zaokrąglają średnią do stypendium do dwóch miejsc po przecinku, a Politechnika Wrocławska do trzech.</p>
 </article>
 
 <section class="cta" aria-labelledby="c">
@@ -128,6 +165,7 @@
   <a class="pill" href="./#zaloguj">Załóż konto za darmo</a>
 </section>
 </main>
+<p class="uni-foot">Stypendium rektora na uczelniach: <a href="stypendium-rektora-politechnika-warszawska.html">PW</a> · <a href="stypendium-rektora-uniwersytet-warszawski.html">UW</a> · <a href="stypendium-rektora-uniwersytet-jagiellonski.html">UJ</a> · <a href="stypendium-rektora-agh.html">AGH</a> · <a href="stypendium-rektora-politechnika-wroclawska.html">PWr</a> · <a href="stypendium-rektora-politechnika-poznanska.html">PP</a> · <a href="stypendium-rektora-sgh.html">SGH</a> · <a href="stypendium-rektora-uniwersytet-gdanski.html">UG</a></p>
 <p class="foot">Gradulo · <a href="funkcje.html">Funkcje</a> · <a href="kalkulator-sredniej.html">Kalkulator średniej ważonej</a> · <a href="kalkulator-ects.html">Kalkulator ECTS</a> · <a href="stypendium-rektora.html">Średnia do stypendium rektora</a> · <a href="prywatnosc.html">Polityka prywatności</a> · <a href="https://www.instagram.com/graduloapp/" rel="me">Instagram</a></p>
 </div>
 <script>

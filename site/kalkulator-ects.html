@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://gradulo.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/favicon-32.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Kalkulator punktów ECTS", "url": "https://gradulo.app/kalkulator-ects.html", "inLanguage": "pl", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}, "publisher": {"@type": "Organization", "name": "Gradulo", "url": "https://gradulo.app/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ile punktów ECTS trzeba zdobyć na rok studiów?", "acceptedAnswer": {"@type": "Answer", "text": "Żeby zaliczyć rok, trzeba zebrać 60 punktów ECTS — 30 za semestr."}}, {"@type": "Question", "name": "Czym jest deficyt punktów ECTS?", "acceptedAnswer": {"@type": "Answer", "text": "To brakujące punkty z niezaliczonych przedmiotów. Czy i ile punktów deficytu pozwala przejść dalej (np. na wpis warunkowy), określa regulamin studiów Twojej uczelni."}}, {"@type": "Question", "name": "Czy ocena wpływa na liczbę punktów ECTS?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Punkty ECTS przypisane do przedmiotu dostajesz za jego zaliczenie, niezależnie od oceny. Ocena liczy się za to do średniej."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Kalkulator punktów ECTS", "url": "https://gradulo.app/kalkulator-ects.html", "inLanguage": "pl", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}, "publisher": {"@type": "Organization", "name": "Gradulo", "url": "https://gradulo.app/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ile punktów ECTS trzeba zdobyć na rok studiów?", "acceptedAnswer": {"@type": "Answer", "text": "Żeby zaliczyć rok, trzeba zebrać 60 punktów ECTS — 30 za semestr."}}, {"@type": "Question", "name": "Czym jest deficyt punktów ECTS?", "acceptedAnswer": {"@type": "Answer", "text": "To brakujące punkty z niezaliczonych przedmiotów. Czy i ile punktów deficytu pozwala przejść dalej (np. na wpis warunkowy), określa regulamin studiów Twojej uczelni."}}, {"@type": "Question", "name": "Czy ocena wpływa na liczbę punktów ECTS?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Punkty ECTS przypisane do przedmiotu dostajesz za jego zaliczenie, niezależnie od oceny. Ocena liczy się za to do średniej."}}, {"@type": "Question", "name": "Ile godzin pracy to 1 punkt ECTS?", "acceptedAnswer": {"@type": "Answer", "text": "Według przewodnika ECTS Komisji Europejskiej 60 punktów ECTS odpowiada rokowi pracy na pełen etat, zwykle 1500–1800 godzinom, więc 1 punkt to zwykle 25–30 godzin — zajęcia razem z nauką własną."}}, {"@type": "Question", "name": "Czy z deficytem ECTS dostanę stypendium rektora?", "acceptedAnswer": {"@type": "Answer", "text": "Na wielu uczelniach nie. Na AGH osoby z deficytem ECTS nie mogą otrzymać stypendium rektora, a na PW trzeba zdobyć punkty ECTS wymagane w poprzednim roku."}}]}]}</script>
 <style>
   @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
   @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -71,6 +71,37 @@
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:899px){.wrap{padding:0 18px}.nav{gap:14px;padding:16px 0}.links{gap:16px;font-size:14px}.pill{height:42px;padding:0 18px}.calc{grid-template-columns:1fr}.res{position:static}.lead{font-size:16.5px}}
   @media (max-width:520px){.nav .get{display:none}.nav .links{display:none}.logo{margin-right:auto}.hd,.r{grid-template-columns:minmax(0,1fr) 64px 118px 32px;gap:6px}.box{padding:18px}.avg{font-size:68px}}
+  .crumb{margin:0 0 14px;font-size:14px;color:var(--mute)}.crumb a{color:var(--mute)}
+  .facts{max-width:900px;margin:0 auto 48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;list-style:none}
+  .fact{background:var(--soft);border-radius:20px;padding:18px}
+  .fact .k{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+  .fact .v{display:block;margin:6px 0 4px;font-family:var(--disp);font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .fact .d{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
+  article h3{margin:24px 0 6px;font-size:18px;font-weight:700;text-wrap:balance}
+  .tw{overflow-x:auto;margin:16px 0;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;font-weight:600;color:var(--mute);background:#fafaf8}
+  tbody tr:last-child td{border-bottom:0}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .find{display:block;margin:18px 0 0;font-size:13px;font-weight:600;color:var(--mute)}
+  .find input{margin-top:6px}
+  .sh{display:none}abbr{text-decoration:none}
+  .none{padding:12px;color:var(--mute);font-size:15px}
+  .mini{margin:32px 0;padding:22px;border-radius:24px;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(17,18,20,.08)}
+  .mini h2{margin:0 0 6px;font-size:24px}
+  .mini .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+  .mini label{font-size:12px;font-weight:600;color:var(--mute);display:grid;gap:4px}
+  .mini .need{margin-top:14px}
+  .src{padding-left:20px}.src li{font-size:15px;margin-bottom:8px}.src li{line-height:1.7}.src a{padding:3px 0}
+  .upd{font-size:14px;color:var(--mute)}
+  .unis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:0;list-style:none;margin:16px 0}
+  .unis a{display:block;height:100%;padding:14px 16px;border-radius:16px;background:var(--soft);text-decoration:none}
+  .unis a:hover{background:#ebebe7}
+  .unis b{display:block;font-size:16px}.unis span{font-size:14px;color:var(--mute)}
+  .uni-foot{margin:-24px 0 16px;font-size:13px;color:var(--mute);text-align:center}.uni-foot a,td a{display:inline-block;min-width:24px;padding:3px 0;text-align:center}
+  @media (max-width:899px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.mini .g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:520px){.fact .v{font-size:24px}.mini{padding:18px}th,td{padding:9px 8px;font-size:14px}.t5 th,.t5 td{padding:8px 4px;font-size:13px}.t5 .lg{display:none}.t5 .sh{display:inline}.t5 td:first-child,.t5 th:first-child{padding-left:10px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://gradulo.app/#org","name":"Gradulo","alternateName":"Gradulo.app","url":"https://gradulo.app/","logo":"https://gradulo.app/icons/icon-512.png","sameAs":["https://www.instagram.com/graduloapp/"],"areaServed":"PL"}</script>
 </head>
@@ -107,6 +138,12 @@
   <h2>Deficyt punktów ECTS</h2>
   <p>Gdy nie zaliczysz przedmiotu, brakuje Ci jego punktów — to deficyt. Czy z deficytem możesz przejść na kolejny rok (np. na wpis warunkowy) i ile punktów wolno Ci „mieć w plecy”, zależy od regulaminu studiów Twojej uczelni. Sprawdź go, zanim zaplanujesz poprawki.</p>
   <p class="ex"><b>Przykład:</b> masz zaliczone przedmioty za 48 ECTS, a w trakcie jeszcze dwa po 6 ECTS. Po ich zaliczeniu będzie 60 — rok zaliczony. Jeśli jednego nie zaliczysz, zabraknie 6 punktów.</p>
+<h2>Ile godzin pracy to 1 ECTS?</h2>
+<p>Według przewodnika ECTS Komisji Europejskiej 60 punktów to rok pracy na pełen etat — zwykle 1500–1800 godzin. Jeden punkt ECTS to więc zwykle 25–30 godzin: zajęcia, nauka własna, projekty i egzaminy razem. Przedmiot za 6 ECTS to w praktyce ok. 150–180 godzin pracy w semestrze (<a href="https://education.ec.europa.eu/sites/default/files/document-library-docs/ects-users-guide_en.pdf">ECTS Users' Guide 2015</a>).</p>
+<h2>ECTS a stypendium rektora</h2>
+<p>Brak punktów ECTS potrafi zamknąć drogę do stypendium, nawet przy dobrej średniej. Na AGH osoby z deficytem ECTS nie mogą go dostać, na PW trzeba zdobyć punkty wymagane w poprzednim roku do końca sesji, a na PWr — zaliczyć wszystkie przedmioty w terminie. Zasady dla kilku uczelni zebraliśmy w <a href="stypendium-rektora.html">poradniku o stypendium rektora</a>.</p>
+<h2>Najczęstsze pytania</h2>
+<h3>Ile godzin pracy to 1 punkt ECTS?</h3><p>Według przewodnika ECTS Komisji Europejskiej 60 punktów ECTS odpowiada rokowi pracy na pełen etat, zwykle 1500–1800 godzinom, więc 1 punkt to zwykle 25–30 godzin — zajęcia razem z nauką własną.</p><h3>Czy z deficytem ECTS dostanę stypendium rektora?</h3><p>Na wielu uczelniach nie. Na AGH osoby z deficytem ECTS nie mogą otrzymać stypendium rektora, a na PW trzeba zdobyć punkty ECTS wymagane w poprzednim roku.</p>
 </article>
 <section class="cta" aria-labelledby="c">
   <h2 id="c">ECTS i progi zaliczeń w jednym miejscu</h2>
@@ -114,6 +151,7 @@
   <a class="pill" href="./#zaloguj">Załóż konto za darmo</a>
 </section>
 </main>
+<p class="uni-foot">Stypendium rektora na uczelniach: <a href="stypendium-rektora-politechnika-warszawska.html">PW</a> · <a href="stypendium-rektora-uniwersytet-warszawski.html">UW</a> · <a href="stypendium-rektora-uniwersytet-jagiellonski.html">UJ</a> · <a href="stypendium-rektora-agh.html">AGH</a> · <a href="stypendium-rektora-politechnika-wroclawska.html">PWr</a> · <a href="stypendium-rektora-politechnika-poznanska.html">PP</a> · <a href="stypendium-rektora-sgh.html">SGH</a> · <a href="stypendium-rektora-uniwersytet-gdanski.html">UG</a></p>
 <p class="foot">Gradulo · <a href="funkcje.html">Funkcje</a> · <a href="kalkulator-sredniej.html">Kalkulator średniej ważonej</a> · <a href="kalkulator-ects.html">Kalkulator ECTS</a> · <a href="stypendium-rektora.html">Średnia do stypendium rektora</a> · <a href="prywatnosc.html">Polityka prywatności</a> · <a href="https://www.instagram.com/graduloapp/" rel="me">Instagram</a></p>
 </div>
 <script>
