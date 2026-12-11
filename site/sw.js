@@ -1,7 +1,7 @@
 // Gradulo in the browser: opens without the network, takes a new version on the next start, shows the reminders' notifications
 // and (2.14.0) the group's push notifications while Gradulo is closed (sent by supabase/functions/push).
 // Only the page and its icons are kept here; the server (grades, sign-in) and pdf.js always go to the network.
-const VERSION = '2.17.9-c6a12c5ba3', CACHE = 'gradulo-' + VERSION;
+const VERSION = '2.17.10-05ffac57e7', CACHE = 'gradulo-' + VERSION;
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
