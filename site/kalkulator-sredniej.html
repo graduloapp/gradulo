@@ -47,6 +47,7 @@
   .hd,.r{display:grid;grid-template-columns:minmax(0,1fr) 112px 84px 36px;gap:8px;align-items:center}
   .hd{font-size:12px;font-weight:600;color:var(--mute);padding:0 2px 6px}
   .r{margin-bottom:8px}
+  .ar .hd,.ar .r{grid-template-columns:minmax(0,1fr) 112px 36px}.ar .ects-h,.ar [data-k=e]{display:none}
   input,select{width:100%;height:44px;border:0;border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;font-size:15px;color:var(--ink)}
   select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#55525c 50%),linear-gradient(135deg,#55525c 50%,transparent 50%);background-position:calc(100% - 16px) 19px,calc(100% - 11px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
   .x{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:20px;cursor:pointer}.x:hover{background:var(--soft);color:var(--ink)}
@@ -72,7 +73,7 @@
   .foot{margin:0 0 40px;font-size:13px;color:var(--mute);text-align:center}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:899px){.wrap{padding:0 18px}.nav{gap:14px;padding:16px 0}.links{gap:16px;font-size:14px}.pill{height:42px;padding:0 18px}.calc{grid-template-columns:1fr}.res{position:static}.lead{font-size:16.5px}}
-  @media (max-width:520px){.nav .get{display:none}.nav .links{display:none}.logo{margin-right:auto}.hd,.r{grid-template-columns:minmax(0,1fr) 92px 64px 32px;gap:6px}.box{padding:18px}.avg{font-size:68px}}
+  @media (max-width:520px){.nav .get{display:none}.nav .links{display:none}.logo{margin-right:auto}.hd,.r{grid-template-columns:minmax(0,1fr) 92px 64px 32px;gap:6px}.ar .hd,.ar .r{grid-template-columns:minmax(0,1fr) 92px 32px}.box{padding:18px}.avg{font-size:68px}}
   .crumb{margin:0 0 14px;font-size:14px;color:var(--mute)}.crumb a{color:var(--mute)}
   .facts{max-width:900px;margin:0 auto 48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;list-style:none}
   .fact{background:var(--soft);border-radius:20px;padding:18px}
@@ -184,9 +185,10 @@
     $('rows').innerHTML = st.rows.map(function (r, i) {
       return '<div class="r"><input data-i="' + i + '" data-k="n" value="' + esc(r.n) + '" placeholder="np. Anatomia" aria-label="Przedmiot ' + (i + 1) + '">' +
         '<select data-i="' + i + '" data-k="g" aria-label="Ocena ' + (i + 1) + '"><option value="">ocena</option>' + GR.map(function (g) { return '<option' + (r.g === g ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select>' +
-        '<input data-i="' + i + '" data-k="e" value="' + esc(r.e) + '" inputmode="decimal" placeholder="ECTS" aria-label="ECTS ' + (i + 1) + '"' + (st.m === 'a' ? ' disabled' : '') + '>' +
+        '<input data-i="' + i + '" data-k="e" value="' + esc(r.e) + '" inputmode="decimal" placeholder="ECTS" aria-label="ECTS ' + (i + 1) + '">' +
         '<button type="button" class="x" data-del="' + i + '" aria-label="Usuń przedmiot ' + (i + 1) + '">×</button></div>';
     }).join('');
+    document.querySelector('.calc .box').classList.toggle('ar', st.m === 'a');
     document.querySelectorAll('.mode button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === st.m)); });
     $('goal').value = st.goal; $('left').value = st.left; calc();
   }
